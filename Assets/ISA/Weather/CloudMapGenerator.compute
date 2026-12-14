@@ -1,0 +1,204 @@
+// HDRP Volumetric Clouds (Manual) 用 4096x4096 Cloud Map 生成
+// 出力: R = Coverage, G = Rain/Darkness, B = Cloud Type (LUT の U), A = Max Cloud Height (正規化)
+#pragma kernel CSMain
+#pragma kernel CSPreview
+
+#define TYPE_COUNT 9
+#define TYPE_AC     0.0   // 高積雲のみ
+#define TYPE_ST     1.0   // 層雲
+#define TYPE_SC     2.0   // 層積雲
+#define TYPE_CU     3.0   // 積雲
+#define TYPE_CUAC   4.0   // 積雲 + 高積雲（2層）
+#define TYPE_CG     5.0   // 雄大積雲
+#define TYPE_TCU    6.0   // 塔状積雲
+#define TYPE_CB     7.0   // 積乱雲
+#define TYPE_ANVIL  8.0   // かなとこ雲
+
+struct WeatherCell
+{
+    float2 position;     // ワールド XZ (m)
+    float  radius;       // 本体半径 (m)
+    float  anvilRadius;  // かなとこ半径 (m)
+    float  intensity;    // 0..1 発達度
+    float  rain;         // 0..1 降水
+    float  seed;
+    float  pad;
+};
+
+RWTexture2D<float4> _CloudMap;
+RWTexture2D<float4> _PreviewMap;
+StructuredBuffer<WeatherCell> _Cells;
+
+float4 _MapCenterSize;     // xy = マップ中心 (m), z = 一辺 (m), w = 解像度
+float4 _Drift;             // xy = 雲場の移流量 (m), zw = シード
+float4 _Shape;             // x = coverage, y = coverage 揺らぎ, z = 雲帯スケール (cycles/map), w = ワープ強度 (map 単位)
+float4 _Kind;              // x = stratiform 0..1, y = convection 0..1, z = alto 量, w = 降水ベース
+float4 _Edge;              // x = フェード開始 (m), y = フェード終了 (m), z = 外周 coverage, w = 未使用
+float4 _TypeTops[3];       // 種別ごとの正規化雲頂 (9 個)
+int    _CellCount;
+int    _RowOffset;
+int    _PreviewSize;
+
+// ---------------- 周期ノイズ ----------------
+uint Hash(uint2 p, uint s)
+{
+    uint h = p.x * 0x8da6b343u ^ p.y * 0xd8163841u ^ s * 0xcb1ab31fu;
+    h ^= h >> 16; h *= 0x7feb352du; h ^= h >> 15; h *= 0x846ca68bu; h ^= h >> 16;
+    return h;
+}
+
+float2 Grad(uint2 p, uint s)
+{
+    float a = (Hash(p, s) & 0xffffu) * (6.2831853 / 65536.0);
+    return float2(cos(a), sin(a));
+}
+
+// 周期 period（整数セル）で繰り返すグラディエントノイズ。-1..1
+float PeriodicNoise(float2 p, uint period, uint s)
+{
+    float2 i = floor(p);
+    float2 f = p - i;
+    uint2 i0 = (uint2)((int2)i % (int)period + (int)period) % period;
+    uint2 i1 = (i0 + 1u) % period;
+    float2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+    float a = dot(Grad(uint2(i0.x, i0.y), s), f - float2(0, 0));
+    float b = dot(Grad(uint2(i1.x, i0.y), s), f - float2(1, 0));
+    float c = dot(Grad(uint2(i0.x, i1.y), s), f - float2(0, 1));
+    float d = dot(Grad(uint2(i1.x, i1.y), s), f - float2(1, 1));
+    return lerp(lerp(a, b, u.x), lerp(c, d, u.x), u.y) * 1.4142;
+}
+
+// uv は 0..1 の周期座標
+float Fbm(float2 uv, float freq, int octaves, uint s)
+{
+    float sum = 0, amp = 0.5, norm = 0;
+    uint period = max(1u, (uint)round(freq));
+    for (int o = 0; o < octaves; o++)
+    {
+        sum += PeriodicNoise(uv * period, period, s + o * 131u) * amp;
+        norm += amp;
+        amp *= 0.5;
+        period *= 2u;
+    }
+    return sum / norm;   // -1..1
+}
+
+float TypeTop(float t)
+{
+    int i = (int)floor(t);
+    int j = min(i + 1, TYPE_COUNT - 1);
+    float a = _TypeTops[i >> 2][i & 3];
+    float b = _TypeTops[j >> 2][j & 3];
+    return max(a, b);
+}
+
+// ---------------- 評価 ----------------
+float4 Evaluate(float2 world)
+{
+    float size = _MapCenterSize.z;
+    uint seed = (uint)_Drift.z;
+    float2 rel = world - _MapCenterSize.xy;
+
+    // 雲場は風で移流（Drift 分だけ逆方向に参照）
+    float2 uv = frac((rel - _Drift.xy) / size + 0.5 + _Drift.zw * 0.001);
+
+    // 数十 km スケールのドメインワーピング
+    float freq = _Shape.z;
+    float2 q = float2(Fbm(uv, freq * 0.5, 3, seed + 11u), Fbm(uv + 0.37, freq * 0.5, 3, seed + 23u));
+    float2 r = float2(Fbm(frac(uv + q * _Shape.w), freq, 3, seed + 37u), Fbm(frac(uv + q * _Shape.w + 0.61), freq, 3, seed + 41u));
+    float2 w = frac(uv + r * _Shape.w);
+
+    float band  = Fbm(w, freq, 5, seed + 101u) * 0.5 + 0.5;            // 雲帯
+    float cells = Fbm(w, freq * 8.0, 4, seed + 211u) * 0.5 + 0.5;      // 個々の雲塊
+    float conv  = Fbm(frac(uv + q * 0.3), freq * 2.0, 3, seed + 307u) * 0.5 + 0.5; // 対流の強弱
+    float alto  = Fbm(frac(uv + r * 0.5 + 0.13), freq * 1.5, 4, seed + 401u) * 0.5 + 0.5;
+
+    // ---- 下層雲 ----
+    float coverage = saturate(_Shape.x + (band - 0.5) * _Shape.y * 2.0);
+    float stratiform = _Kind.x;
+    float detail = lerp(cells, lerp(cells, 1.0, 0.75), stratiform);   // 層状雲ほど塊が繋がる
+    float n = lerp(band, detail, 0.55);
+    float lowCov = saturate((n - (1.0 - coverage)) / max(0.05, 0.35 * (1.0 - coverage) + 0.05));
+    lowCov = coverage >= 0.999 ? 1.0 : lowCov;
+
+    float t = lerp(TYPE_CU, TYPE_ST, stratiform);
+    t += _Kind.y * 3.0 * smoothstep(0.35, 0.9, conv) * (1.0 - stratiform * 0.7);
+    t = clamp(t, TYPE_ST, TYPE_TCU);
+
+    // ---- 中層（高積雲）----
+    float altoCov = saturate((alto - (1.0 - _Kind.z)) * 3.0) * _Kind.z;
+    float cov = lowCov;
+    if (altoCov > lowCov)
+    {
+        cov = altoCov;
+        t = TYPE_AC;
+    }
+    else if (altoCov > 0.15 && t > 2.5 && t < 3.6)
+    {
+        t = lerp(t, TYPE_CUAC, saturate((altoCov - 0.15) * 3.0));
+    }
+
+    float rain = _Kind.w * smoothstep(0.55, 1.0, lowCov) * (0.4 + 0.6 * band);
+
+    // ---- 積乱雲セル ----
+    for (int c = 0; c < _CellCount; c++)
+    {
+        WeatherCell cell = _Cells[c];
+        float2 d2 = world - cell.position;
+        float dist = length(d2);
+        if (dist > cell.anvilRadius * 1.3) continue;
+
+        // 輪郭をノイズで崩す
+        float wob = Fbm(frac(uv * 1.0 + cell.seed * 0.137), freq * 24.0, 3, seed + 503u) * 0.25;
+        float rn = dist / max(1.0, cell.radius) + wob;
+        float ra = dist / max(1.0, cell.anvilRadius) + wob * 0.6;
+
+        float core  = (1.0 - smoothstep(0.55, 1.0, rn)) * cell.intensity;
+        float anvil = (1.0 - smoothstep(0.65, 1.0, ra)) * smoothstep(0.55, 1.0, cell.intensity);
+
+        if (core > 0.02)
+        {
+            // 外縁は雄大積雲 → 塔状積雲 → 積乱雲 と隣接種別を通る
+            float ct = lerp(TYPE_CG, TYPE_CB, saturate(core * 1.6));
+            float wgt = saturate((core - cov * 0.5) * 3.0);
+            t = lerp(t, ct, wgt);
+            cov = max(cov, core);
+            rain = max(rain, cell.rain * smoothstep(0.3, 0.9, core));
+        }
+        else if (anvil > cov)
+        {
+            cov = anvil;
+            t = TYPE_ANVIL;
+            rain = max(rain, cell.rain * 0.15 * anvil);
+        }
+    }
+
+    // ---- マップ外周フェード（±90〜100 km）----
+    float edge = max(abs(rel.x), abs(rel.y));
+    float fade = 1.0 - smoothstep(_Edge.x, _Edge.y, edge);
+    cov = lerp(_Edge.z * lowCov, cov, fade);
+    rain *= fade;
+
+    t = clamp(t, 0.0, TYPE_COUNT - 1.0);
+    float top = cov > 0.001 ? TypeTop(t) : 0.0;
+    return float4(saturate(cov), saturate(rain), t / (TYPE_COUNT - 1.0), top);
+}
+
+[numthreads(8, 8, 1)]
+void CSMain(uint3 id : SV_DispatchThreadID)
+{
+    uint res = (uint)_MapCenterSize.w;
+    uint2 px = uint2(id.x, id.y + (uint)_RowOffset);
+    if (px.x >= res || px.y >= res) return;
+    float2 world = _MapCenterSize.xy + ((float2(px) + 0.5) / res - 0.5) * _MapCenterSize.z;
+    _CloudMap[px] = Evaluate(world);
+}
+
+[numthreads(8, 8, 1)]
+void CSPreview(uint3 id : SV_DispatchThreadID)
+{
+    uint res = (uint)_PreviewSize;
+    if (id.x >= res || id.y >= res) return;
+    float2 world = _MapCenterSize.xy + ((float2(id.xy) + 0.5) / res - 0.5) * _MapCenterSize.z;
+    _PreviewMap[id.xy] = Evaluate(world);
+}
