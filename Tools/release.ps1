@@ -8,10 +8,13 @@ param(
     [switch] $Publish,
     [switch] $Prerelease,
     [switch] $SkipGame,
-    [string] $Unity = "D:\Unity\Editor\6000.3.27f1\Editor\Unity.exe"
+    [string] $Unity = "D:\Unity\Editor\6000.3.27f1\Editor\Unity.exe",
+    [string] $Repo = ""
 )
 $ErrorActionPreference = "Stop"
+Add-Type -AssemblyName System.IO.Compression.FileSystem
 $root = Split-Path $PSScriptRoot -Parent
+if ($Repo -eq "") { $Repo = (Get-Content (Join-Path $root "Launcher\launcher.json") -Raw | ConvertFrom-Json).repo }
 $out = Join-Path $root "Builds\Release"
 New-Item -ItemType Directory -Force $out | Out-Null
 
@@ -24,7 +27,8 @@ if (-not $SkipGame) {
 
 $zip = Join-Path $out "ISA-JTS-Windows.zip"
 if (Test-Path $zip) { Remove-Item $zip }
-Compress-Archive -Path (Join-Path $out "game\*") -DestinationPath $zip -CompressionLevel Optimal
+# Compress-Archive は 2GB を超えると壊れるので .NET で作る
+[System.IO.Compression.ZipFile]::CreateFromDirectory((Join-Path $out "game"), $zip, [System.IO.Compression.CompressionLevel]::Optimal, $false)
 (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower() + "  ISA-JTS-Windows.zip" | Set-Content -Encoding ascii "$zip.sha256"
 
 Write-Host "ランチャーを作っています…"
@@ -33,9 +37,11 @@ dotnet publish (Join-Path $root "Launcher\ISALauncher.csproj") -c Release -o $la
 if ($LASTEXITCODE -ne 0) { throw "ランチャーのビルドに失敗しました" }
 $lzip = Join-Path $out "ISA-JTS-Launcher.zip"
 if (Test-Path $lzip) { Remove-Item $lzip }
-Compress-Archive -Path (Join-Path $launcher "*") -DestinationPath $lzip
+Remove-Item (Join-Path $launcher "*.pdb") -ErrorAction SilentlyContinue
+[System.IO.Compression.ZipFile]::CreateFromDirectory($launcher, $lzip, [System.IO.Compression.CompressionLevel]::Optimal, $false)
 
-$args = @("release", "create", $Version, $zip, "$zip.sha256", $lzip, "--title", "ISA JTS $Version", "--notes", $Notes)
-if (-not $Publish) { $args += "--draft" }
-if ($Prerelease) { $args += "--prerelease" }
-gh @args
+$gh = @("release", "create", $Version, $zip, "$zip.sha256", $lzip, "--repo", $Repo, "--title", "ISA JTS $Version", "--notes", $Notes)
+if (-not $Publish) { $gh += "--draft" }
+if ($Prerelease) { $gh += "--prerelease" }
+gh @gh
+if ($LASTEXITCODE -ne 0) { throw "GitHub に出せませんでした" }
