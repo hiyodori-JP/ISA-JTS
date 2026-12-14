@@ -67,6 +67,7 @@ namespace ISA.Net
 
         public override void OnStartClient()
         {
+            Debug.Log("[NET] game object on client");
             Hello(PlayerPrefs.GetString("ISA.Name", "Pilot"), Version);
         }
 

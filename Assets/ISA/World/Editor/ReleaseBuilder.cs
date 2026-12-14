@@ -8,7 +8,7 @@ namespace ISA.World.Editor
 {
     /// <summary>
     /// 配布用の Windows 版を作る(Builds/Release/game)。同じ exe が -server で専用サーバーにもなる。
-    /// バッチ: -executeMethod ISA.World.Editor.ReleaseBuilder.Build -version v0.2.0
+    /// バッチ: -executeMethod ISA.World.Editor.ReleaseBuilder.Build -releaseVersion v0.2.0
     /// </summary>
     public static class ReleaseBuilder
     {
@@ -21,7 +21,7 @@ namespace ISA.World.Editor
         {
             string version = PlayerSettings.bundleVersion;
             string[] a = Environment.GetCommandLineArgs();
-            for (int i = 0; i < a.Length - 1; i++) if (a[i] == "-version") version = a[i + 1];
+            for (int i = 0; i < a.Length - 1; i++) if (a[i] == "-releaseVersion") version = a[i + 1];
             bool ok = Make(version);
             if (Application.isBatchMode) EditorApplication.Exit(ok ? 0 : 1);
         }

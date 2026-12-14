@@ -21,7 +21,7 @@ New-Item -ItemType Directory -Force $out | Out-Null
 if (-not $SkipGame) {
     Write-Host "ゲームを作っています(Unity)…"
     $log = Join-Path $out "build.log"
-    & $Unity -batchmode -quit -projectPath $root -executeMethod ISA.World.Editor.ReleaseBuilder.Build -version $Version -logFile $log | Out-Null
+    & $Unity -batchmode -quit -projectPath $root -executeMethod ISA.World.Editor.ReleaseBuilder.Build -releaseVersion $Version -logFile $log | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "Unity のビルドに失敗しました: $log" }
 }
 

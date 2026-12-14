@@ -28,7 +28,7 @@ namespace ISA.Net
         Screen screen = Screen.Title;
         Page page = Page.None;
         string playerName, address, portText, message = "";
-        bool dedicated;
+        bool dedicated, hostPending;
         int controlTab;
         Vector2 scroll;
         string autoTeam, autoAirfield;
@@ -49,7 +49,7 @@ namespace ISA.Net
             FpsInput.Ensure();
             FcMap.Ensure();
             NetRadio.Ensure();
-            ApplyGraphics();
+            ApplyGraphics(true);
             NetGame.Spawned += OnSpawned;
             NetGame.Died += OnDied;
             NetGame.Refused += why => message = why;
@@ -117,7 +117,7 @@ namespace ISA.Net
             dedicated = alone;
             network.TransportManager.Transport.SetPort(Port);
             network.ServerManager.StartConnection(Port);
-            if (!alone) network.ClientManager.StartConnection("localhost", Port);
+            hostPending = !alone;   // サーバーが立ち上がってから自分もつなぐ
             screen = alone ? Screen.Playing : Screen.Connecting;
             Debug.Log($"[NET] server on port {Port}{(alone ? " (dedicated)" : " + local player")}, version {NetGame.Version}");
         }
@@ -152,13 +152,19 @@ namespace ISA.Net
 
         void OnServerState(ServerConnectionStateArgs args)
         {
-            if (args.ConnectionState != LocalConnectionState.Started || NetGame.Instance != null) return;
-            NetGame g = Instantiate(gamePrefab);
-            network.ServerManager.Spawn(g.gameObject);
+            Debug.Log($"[NET] server {args.ConnectionState}");
+            if (args.ConnectionState != LocalConnectionState.Started) return;
+            if (NetGame.Instance == null)
+            {
+                NetGame g = Instantiate(gamePrefab);
+                network.ServerManager.Spawn(g.gameObject);
+            }
+            if (hostPending) { hostPending = false; network.ClientManager.StartConnection("127.0.0.1", Port); }
         }
 
         void OnClientState(ClientConnectionStateArgs args)
         {
+            Debug.Log($"[NET] client {args.ConnectionState}");
             if (args.ConnectionState == LocalConnectionState.Started) { screen = Screen.Team; message = ""; }
             else if (args.ConnectionState == LocalConnectionState.Stopped && screen != Screen.Title)
             {
@@ -202,6 +208,7 @@ namespace ISA.Net
 
         void Update()
         {
+            smoothDelta = Mathf.Lerp(smoothDelta, Time.unscaledDeltaTime, 0.05f);
             var kb = Keyboard.current;
             if (kb != null && kb.escapeKey.wasPressedThisFrame && !Controls.Rebinding && FcMap.EscFrame != Time.frameCount)
             {
@@ -623,26 +630,88 @@ namespace ISA.Net
 
         static readonly string[] QualityNames = { "低", "中", "高", "最高" };
 
+        static readonly string[] ModeNames = { "ウィンドウ", "枠なし全画面", "全画面" };
+        static readonly FullScreenMode[] Modes = { FullScreenMode.Windowed, FullScreenMode.FullScreenWindow, FullScreenMode.ExclusiveFullScreen };
+        static readonly int[] Caps = { 0, 60, 90, 120, 144, 240 };
+        static readonly string[] CapNames = { "無制限", "60", "90", "120", "144", "240" };
+        static readonly string[] DetailNames = { "低", "中", "高" };
+
         void Graphics()
         {
             Panel("画質の設定", () =>
             {
+                // 解像度
+                var list = new List<Resolution>();
+                foreach (Resolution r in UnityEngine.Screen.resolutions)
+                    if (!list.Exists(x => x.width == r.width && x.height == r.height)) list.Add(r);
+                int w = PlayerPrefs.GetInt("ISA.Gfx.W", UnityEngine.Screen.width), h = PlayerPrefs.GetInt("ISA.Gfx.H", UnityEngine.Screen.height);
+                int at = Mathf.Max(0, list.FindIndex(x => x.width == w && x.height == h));
+                GUILayout.BeginHorizontal();
+                GUILayout.Label("解像度", label, GUILayout.Width(160));
+                if (GUILayout.Button("◀", button, GUILayout.Width(44), GUILayout.Height(32)) && list.Count > 0) { at = (at + list.Count - 1) % list.Count; SetRes(list[at]); }
+                GUILayout.Label(list.Count > 0 ? $"{list[at].width} x {list[at].height}" : $"{w} x {h}", label, GUILayout.Width(150));
+                if (GUILayout.Button("▶", button, GUILayout.Width(44), GUILayout.Height(32)) && list.Count > 0) { at = (at + 1) % list.Count; SetRes(list[at]); }
+                GUILayout.EndHorizontal();
+
+                GUILayout.Label("表示", label);
+                int mode = Mathf.Max(0, System.Array.IndexOf(Modes, UnityEngine.Screen.fullScreenMode));
+                int nm = GUILayout.Toolbar(mode, ModeNames, button, GUILayout.Height(34));
+                if (nm != mode) { PlayerPrefs.SetInt("ISA.Gfx.Mode", nm); ApplyGraphics(true); }
+
+                GUILayout.Space(6);
+                bool vs = PlayerPrefs.GetInt("ISA.Gfx.VSync", 0) == 1;
+                bool nvs = GUILayout.Toggle(vs, " 垂直同期", GUILayout.Height(26));
+                if (nvs != vs) { PlayerPrefs.SetInt("ISA.Gfx.VSync", nvs ? 1 : 0); ApplyGraphics(); }
+                GUILayout.Label("フレームレートの上限", label);
+                int cap = Mathf.Max(0, System.Array.IndexOf(Caps, PlayerPrefs.GetInt("ISA.Gfx.Cap", 0)));
+                int nc = GUILayout.Toolbar(cap, CapNames, button, GUILayout.Height(34));
+                if (nc != cap) { PlayerPrefs.SetInt("ISA.Gfx.Cap", Caps[nc]); ApplyGraphics(); }
+
+                GUILayout.Space(6);
+                GUILayout.Label("地形の細かさ", label);
+                int d = PlayerPrefs.GetInt("ISA.Gfx.Terrain", 1);
+                int nd = GUILayout.Toolbar(d, DetailNames, button, GUILayout.Height(34));
+                if (nd != d) { PlayerPrefs.SetInt("ISA.Gfx.Terrain", nd); ApplyGraphics(); }
+
                 GUILayout.Label("雲の品質", label);
                 int q = PlayerPrefs.GetInt("ISA.CloudQuality", (int)FcCloudQuality.High);
-                int n = GUILayout.Toolbar(q, QualityNames, button, GUILayout.Height(36));
+                int n = GUILayout.Toolbar(q, QualityNames, button, GUILayout.Height(34));
                 if (n != q) { PlayerPrefs.SetInt("ISA.CloudQuality", n); ApplyGraphics(); }
-                GUILayout.Space(10);
-                bool full = UnityEngine.Screen.fullScreen;
-                bool f = GUILayout.Toggle(full, " 全画面", GUILayout.Height(30));
-                if (f != full) UnityEngine.Screen.fullScreen = f;
+
+                GUILayout.Label($"いま {1f / Mathf.Max(0.0001f, smoothDelta):0} FPS", label);
                 GUILayout.FlexibleSpace();
-                if (Button("戻る")) Back();
-            }, 560, 360);
+                if (Button("戻る")) { PlayerPrefs.Save(); Back(); }
+            }, 640, 640);
         }
 
-        static void ApplyGraphics()
+        float smoothDelta = 0.016f;
+
+        static void SetRes(Resolution r)
+        {
+            PlayerPrefs.SetInt("ISA.Gfx.W", r.width);
+            PlayerPrefs.SetInt("ISA.Gfx.H", r.height);
+            ApplyGraphics(true);
+        }
+
+        static void ApplyGraphics(bool screen = false)
         {
             FcSky.Quality = (FcCloudQuality)PlayerPrefs.GetInt("ISA.CloudQuality", (int)FcSky.Quality);
+            QualitySettings.vSyncCount = PlayerPrefs.GetInt("ISA.Gfx.VSync", 0);
+            Application.targetFrameRate = PlayerPrefs.GetInt("ISA.Gfx.Cap", 0) > 0 ? PlayerPrefs.GetInt("ISA.Gfx.Cap", 0) : -1;
+            int d = PlayerPrefs.GetInt("ISA.Gfx.Terrain", 1);
+            foreach (var ts in UnityEngine.Object.FindObjectsByType<TerrainStreamer>(FindObjectsSortMode.None))
+            {
+                ts.nearPixelError = d == 0 ? 8f : d == 1 ? 4f : 2f;
+                ts.farPixelError = d == 0 ? 24f : d == 1 ? 12f : 6f;
+                foreach (Terrain t in ts.GetComponentsInChildren<Terrain>(true))
+                    t.heightmapPixelError = t.name.StartsWith("Far_") ? ts.farPixelError : ts.nearPixelError;
+            }
+            if (screen && PlayerPrefs.HasKey("ISA.Gfx.W"))
+            {
+                int m = Mathf.Clamp(PlayerPrefs.GetInt("ISA.Gfx.Mode", 1), 0, 2);
+                UnityEngine.Screen.SetResolution(PlayerPrefs.GetInt("ISA.Gfx.W"), PlayerPrefs.GetInt("ISA.Gfx.H"), Modes[m]);
+            }
+            else if (screen && PlayerPrefs.HasKey("ISA.Gfx.Mode")) UnityEngine.Screen.fullScreenMode = Modes[Mathf.Clamp(PlayerPrefs.GetInt("ISA.Gfx.Mode", 1), 0, 2)];
         }
 
         static void Quit()
