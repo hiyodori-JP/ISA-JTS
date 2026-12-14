@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd69504fbc450c141b00934b513f3667, type: 3}
+  m_Name: BodyData
+  m_EditorClassIdentifier: Assembly-CSharp::BodyDef
+  bloodVolume: 100
+  shockRatio: 0.7
+  unconsciousRatio: 0.6
+  deathRatio: 0.4
+  impactBloodLoss: 0.8
+  impactSeverityPower: 1.5
+  impactBloodLossMax: 50
+  bleedingEnabled: 1
+  lightBleedRate: 0.03
+  heavyBleedRate: 0.14
+  legArterialRate: 0.36
+  armArterialRate: 0.2
+  neckArterialRate: 0.4
+  lightBleedDuration: 90
+  bleedChanceScale: 1
+  traumaKnockoutStart: 1.8
+  traumaKnockoutCertain: 4
+  traumaKnockoutDuration: {x: 30, y: 120}
+  torsoShockSeverity: {x: 0.5, y: 3}
+  torsoShockBloodWeight: 0.4
+  fatalTraumaStart: 3
+  fatalTraumaCertain: 6
+  fatalTraumaBleedRate: 1.2
+  limbShatterSeverity: 2.5
+  vitalHitsEnabled: 1
+  heartChance: 0.1
+  heartBleedRate: 2.6
+  majorVesselChance: 0.12
+  majorVesselBleedRate: 1
+  organChance: 0.35
+  organBleedRate: 0.16
+  spineChance: 0.05
+  neckSpineChance: 0.25
+  painCollapseChance: 0.25
+  painCollapseDuration: {x: 8, y: 25}
+  bluntRibFracture: {x: 0.3, y: 1.2}
+  bluntConcussion: {x: 0.3, y: 1}
+  bluntKnockout: {x: 0.8, y: 1.6}
+  bluntInternal: {x: 0.7, y: 2}
+  concussionDuration: {x: 5, y: 20}
+  fractureChanceScale: 1
+  painPerHit: 0.35
+  painDecay: 0.01
+  fracturePain: 0.5
+  fallSafeHeight: 2
+  fallFractureHeight: 7
+  fallDeathStartHeight: 6
+  fallDeathHalfHeight: 15
+  fallDeathCertainHeight: 25
+  fallSevereHeight: 12
+  knockoutDuration: {x: 10, y: 40}
+  legFractureSpeed: 0.55
+  armFractureSway: 2.2
+  stunPerDamage: 0.5
+  stunMax: 2.5
+  stunSway: 4
+  stunSpeed: 0.4
+  ribFractureStaminaCap: 0.75
+  ribFractureBreathSway: 1.4
+  painSwayBoost: 1
+  painStress: 0.6
+  bloodLossStaminaCap: 0.85
+  criticalSpeedMultiplier: 0.85
+  criticalStaminaCap: 0.7
+  criticalSwayMultiplier: 1.5
+  criticalBlocksSprint: 1

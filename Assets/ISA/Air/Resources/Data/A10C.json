@@ -1,0 +1,133 @@
+{
+ "displayName": "A-10C",
+ "mass": {
+  "emptyMass": 11300.0,
+  "fuelCapacity": 4900.0,
+  "payload": 1200.0,
+  "centreOfGravity": {
+   "x": 0.0,
+   "y": 2.3,
+   "z": 0.0
+  },
+  "inertiaPitch": 160000.0,
+  "inertiaYaw": 250000.0,
+  "inertiaRoll": 105000.0
+ },
+ "aero": {
+  "wingArea": 47.0,
+  "wingSpan": 17.5,
+  "liftSlope": 5.0,
+  "liftMax": 1.6,
+  "stallAngle": 18.0,
+  "stallWidth": 8.0,
+  "dragZero": 0.03,
+  "inducedDrag": 0.058,
+  "waveDragStart": 0.65,
+  "waveDragPeak": 1.0,
+  "waveDrag": 0.08,
+  "flapLift": 0.7,
+  "flapDrag": 0.07,
+  "dragAirbrake": 0.09
+ },
+ "engine": {
+  "count": 2,
+  "thrustMilitary": 40300.0,
+  "thrustAfterburner": 0.0,
+  "densityPower": 0.75,
+  "ramMilitaryA": -0.55,
+  "ramMilitaryB": 0.1,
+  "fuelIdle": 0.08,
+  "fuelMilitary": 0.42,
+  "spoolUpTime": 2.5
+ },
+ "control": {
+  "flyByWire": false,
+  "maxG": 7.3,
+  "breakingG": 11.0,
+  "maxPitchRate": 24.0,
+  "maxRollRate": 150.0,
+  "maxRollAccel": 350.0,
+  "rollTime": 0.3,
+  "fullControlPressure": 6000.0
+ },
+ "gear": {
+  "staticCompression": 0.22,
+  "maxSinkRate": 6.0,
+  "wheels": [
+   {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 4.8
+    },
+    "steer": 50.0,
+    "brake": false
+   },
+   {
+    "position": {
+     "x": -2.6,
+     "y": 0.0,
+     "z": -0.6
+    },
+    "steer": 0.0,
+    "brake": true
+   },
+   {
+    "position": {
+     "x": 2.6,
+     "y": 0.0,
+     "z": -0.6
+    },
+    "steer": 0.0,
+    "brake": true
+   }
+  ]
+ },
+ "structure": {
+  "points": [
+   {
+    "x": 0.0,
+    "y": 2.0,
+    "z": 8.0
+   },
+   {
+    "x": 0.0,
+    "y": 2.4,
+    "z": -8.0
+   },
+   {
+    "x": -8.7,
+    "y": 2.3,
+    "z": -0.5
+   },
+   {
+    "x": 8.7,
+    "y": 2.3,
+    "z": -0.5
+   },
+   {
+    "x": 0.0,
+    "y": 1.2,
+    "z": 1.0
+   },
+   {
+    "x": -2.9,
+    "y": 4.4,
+    "z": -7.0
+   },
+   {
+    "x": 2.9,
+    "y": 4.4,
+    "z": -7.0
+   },
+   {
+    "x": 0.0,
+    "y": 3.8,
+    "z": 4.0
+   }
+  ]
+ },
+ "placeholder": {
+  "length": 16.3
+ }
+}

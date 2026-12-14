@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4af7c2aa2671d1549975526639a9a427, type: 3}
+  m_Name: MedicalData
+  m_EditorClassIdentifier: Assembly-CSharp::MedicalDef
+  lightBandagesNeeded: 1
+  heavyBandagesNeeded: 3
+  tourniquetBleedFactor: 0.5
+  splintedPain: 0.2
+  tourniquetPain: 0.3
+  painkillerOnset: 20
+  painkillerDuration: 300
+  painkillerStrength: 0.85
+  legSplintedSpeed: 0.85
+  legTourniquetSpeed: 0.8
+  armSplintedSway: 1.4
+  armTourniquetSway: 1.5
+  wakeTime: 4
+  wakeRange: 2
+  wakeMinDownTime: 5
+  wakeFromShock: 1
+  wakeFromPain: 1
+  wakeFromConcussion: 0
+  wakeFromFall: 0
+  bandageUseTime: 7
+  tourniquetUseTime: 5
+  painkillerUseTime: 3
+  splintUseTime: 8
+  bloodBagUseTime: 10
+  bloodBagAmount: 10
+  bloodBagInfusionTime: 60
+  items:
+  - {fileID: 11400000, guid: 34d978748878f26449e0db56e5e85fb8, type: 2}
+  - {fileID: 11400000, guid: 804e8cfe6833d4a4480474c53b188bc0, type: 2}
+  - {fileID: 11400000, guid: 4abcaba8e047f0541be6af30e6e71aa5, type: 2}
+  - {fileID: 11400000, guid: 2f62eaac321ddb94a847c80a22562308, type: 2}
+  - {fileID: 11400000, guid: 835473a190966db4b9e6e0c7b393479a, type: 2}

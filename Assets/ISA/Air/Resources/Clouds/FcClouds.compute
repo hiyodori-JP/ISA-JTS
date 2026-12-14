@@ -1,0 +1,642 @@
+// 自前のボリュメトリック雲: ノイズの生成、気象の地図、雲の影の地図、レイマーチ、時間方向の積み重ね、雲の濃さの問い合わせ
+#pragma kernel GenShape
+#pragma kernel GenDetail
+#pragma kernel GenCells
+#pragma kernel GenWeather
+#pragma kernel Shadow
+#pragma kernel Trace
+#pragma kernel Temporal
+#pragma kernel Probe
+
+#define PI 3.14159265
+#define MAX_BANDS 4
+
+SamplerState s_linear_repeat_sampler;
+SamplerState s_linear_clamp_sampler;
+
+// ---------------- 共通の値(C# の FcCloudPass が全体に置く) ----------------
+float4 _FcCamAbs;       // カメラの絶対位置 x, 高度, z, 地球半径
+float4 _FcCamRight;     // 画面の右(tan をかけたもの)
+float4 _FcCamUp;        // 画面の上(tan をかけたもの)
+float4 _FcCamFwd;       // 前(単位)
+float4 _FcZParams;      // 深度 → 視線方向の距離
+float4 _FcTraceSize;    // w, h, 1/w, 1/h
+float4 _FcFullSize;     // w, h, 1/w, 1/h
+float4 _FcFrame;        // x フレーム番号
+float4 _FcSunDir;       // 光源(太陽か月)へ向かう向き
+float4 _FcSunColor;     // 光源の照度 [lx](大気を抜けた色)
+float4 _FcAmbTop;       // 雲の上側の環境光(輝度)
+float4 _FcAmbBottom;    // 雲の下側の環境光
+float4 _FcWind;         // 風下の向き x, z
+float4 _FcWeatherParams;// 気象の地図のずれ x, z, 1/大きさ, 時間
+float4 _FcSteps;        // 最大の歩数, 最小の歩幅, 最大の歩幅, 侵食ノイズを使う距離
+float4 _FcLight;        // 光の歩数, 光の最初の歩幅
+float4 _FcMaxDist;      // 最大距離, 大気の消散 [1/m], 輝度を半精度に収める倍率, その逆
+float4 _FcBands[MAX_BANDS];   // 雲の帯: 下端, 上端, 最初の層, 層の数
+float4 _FcBandInfo;     // x 帯の数
+float4 _FcShadowCenter; // 雲の影の地図の中心(絶対 x, 0, z), 一辺 [m]
+float4 _FcShadowRight;
+float4 _FcShadowUp;
+float4 _FcShadowSize;   // 解像度
+float4 _FcShadowDir;    // 影の地図を作る光の向き(低い太陽は持ち上げる)
+float4 _FcPrevRight, _FcPrevUp, _FcPrevFwd;   // 前のフレームの画面の向き(1/tan をかけたもの)
+float4 _FcCamDelta;     // 今のカメラ - 前のカメラ(絶対)
+float4 _FcTemporal;     // x 積み重ねの割合, y 前のフレームが使える
+float4 _FcGen;          // 生成: x 種(シード)
+float4 _FcHaze;         // 大気のかすみの色(輝度)
+
+struct FcLayer
+{
+    float4 a;   // 雲底, 雲頂, 雲量, 消散係数
+    float4 b;   // 形の作り方, 形のノイズの周期, 侵食ノイズの周期, 侵食の強さ
+    float4 c;   // 塊の周期, 発達, 気象の地図のチャンネル, 引き伸ばし
+    float4 d;   // 風で流れた量 x, z, 湧き上がり(縦のずれ), 雨
+};
+StructuredBuffer<FcLayer> _FcLayers;
+
+Texture3D<float4> _FcShape;
+Texture3D<float4> _FcDetail;
+Texture2D<float4> _FcCells;
+Texture2D<float4> _FcWeather;
+Texture2D<float4> _FcShadow;
+
+// ---------------- ハッシュとノイズ ----------------
+uint3 Pcg3(uint3 v)
+{
+    v = v * 1664525u + 1013904223u;
+    v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
+    v ^= v >> 16u;
+    v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
+    return v;
+}
+
+float3 Rand3(int3 c, int3 period, uint seed)
+{
+    uint3 u = (uint3)(((c % period) + period) % period);
+    return float3(Pcg3(u + uint3(seed, seed * 7u, seed * 13u))) * (1.0 / 4294967295.0);
+}
+
+float Remap(float x, float a, float b, float c, float d) { return c + (x - a) / (b - a) * (d - c); }
+
+/// 周期のあるパーリンノイズ(-1..1 くらい)
+float Perlin3(float3 p, int3 period, uint seed)
+{
+    int3 i = (int3)floor(p);
+    float3 f = frac(p);
+    float3 u = f * f * f * (f * (f * 6 - 15) + 10);
+    float n[8];
+    [unroll] for (int k = 0; k < 8; k++)
+    {
+        int3 o = int3(k & 1, (k >> 1) & 1, (k >> 2) & 1);
+        float3 g = normalize(Rand3(i + o, period, seed) * 2 - 1 + 1e-4);
+        n[k] = dot(g, f - o);
+    }
+    float x0 = lerp(n[0], n[1], u.x), x1 = lerp(n[2], n[3], u.x), x2 = lerp(n[4], n[5], u.x), x3 = lerp(n[6], n[7], u.x);
+    return lerp(lerp(x0, x1, u.y), lerp(x2, x3, u.y), u.z) * 1.4;
+}
+
+/// 周期のあるウォーリーノイズ(1 - 最寄りの点までの距離)
+float Worley3(float3 p, int period, uint seed)
+{
+    int3 i = (int3)floor(p);
+    float3 f = frac(p);
+    float d = 1e9;
+    [loop] for (int z = -1; z <= 1; z++)
+        [loop] for (int y = -1; y <= 1; y++)
+            [loop] for (int x = -1; x <= 1; x++)
+            {
+                int3 o = int3(x, y, z);
+                float3 r = o + Rand3(i + o, period.xxx, seed) - f;
+                d = min(d, dot(r, r));
+            }
+    return 1 - saturate(sqrt(d));
+}
+
+float WorleyFbm(float3 p, int freq, uint seed)
+{
+    return Worley3(p * freq, freq, seed) * 0.625 + Worley3(p * freq * 2, freq * 2, seed + 1) * 0.25 + Worley3(p * freq * 4, freq * 4, seed + 2) * 0.125;
+}
+
+// ---------------- 生成 ----------------
+RWTexture3D<float4> _FcOut3D;
+RWTexture2D<float4> _FcOut2D;
+
+/// 形のノイズ 128^3: R パーリン・ウォーリー、GBA ウォーリーの fbm(だんだん細かく)
+[numthreads(4, 4, 4)]
+void GenShape(uint3 id : SV_DispatchThreadID)
+{
+    float3 p = (id + 0.5) / 128.0;
+    float perlin = 0, amp = 0.5;
+    int f = 4;
+    for (int o = 0; o < 4; o++) { perlin += Perlin3(p * f, f.xxx, 11u + o) * amp; amp *= 0.5; f *= 2; }
+    perlin = saturate(perlin * 0.5 + 0.5);
+    float w = WorleyFbm(p, 4, 101u);
+    float pw = saturate(Remap(perlin, 0, 1, w, 1));
+    _FcOut3D[id] = float4(pw, WorleyFbm(p, 4, 201u), WorleyFbm(p, 8, 301u), WorleyFbm(p, 16, 401u));
+}
+
+/// 侵食ノイズ 32^3: ウォーリーの fbm 3 段
+[numthreads(4, 4, 4)]
+void GenDetail(uint3 id : SV_DispatchThreadID)
+{
+    float3 p = (id + 0.5) / 32.0;
+    _FcOut3D[id] = float4(WorleyFbm(p, 2, 501u), WorleyFbm(p, 4, 601u), WorleyFbm(p, 8, 701u), 1);
+}
+
+float Dome(float d) { return sqrt(saturate(1 - d * d)); }
+
+/// 2 次元の格子の乱数(周期 n)
+float4 Hash2(int2 c, int n, uint seed)
+{
+    uint2 u = (uint2)(((c % n) + n) % n);
+    uint h = u.x * 73856093u ^ u.y * 19349663u ^ seed * 83492791u;
+    h ^= h >> 13; h *= 0x5bd1e995u; h ^= h >> 15;
+    uint4 v = h * uint4(1u, 747796405u, 2891336453u, 277803737u) + uint4(0u, 1442695041u, 3141592653u, 2654435761u);
+    v ^= v >> 16u; v *= 0x7feb352du; v ^= v >> 15u;
+    return float4(v) * (1.0 / 4294967295.0);
+}
+
+/// 積雲の塊: 格子にひとつずつ、いくつかのこぶを寄せたドーム(値は塊の頂の高さ 0..1)
+float Blobs(float2 uv, int n, uint seed, float rMin, float rMax, float coreMin, int lobes)
+{
+    float2 p = uv * n;
+    int2 ci = (int2)floor(p);
+    float v = 0;
+    [loop] for (int i = 0; i < 25; i++)
+    {
+        int2 c = ci + int2(i % 5 - 2, i / 5 - 2);
+        float4 h = Hash2(c, n, seed);
+        float2 center = c + 0.15 + 0.7 * h.xy;
+        float r = lerp(rMin, rMax, h.z * h.z);
+        float core = lerp(coreMin, 1, pow(h.w, 0.7)) * (r / rMax);   // 大きな塊ほど高い
+        float2 d = p - center;
+        if (dot(d, d) > r * r * 2.4) continue;
+        v = max(v, core * Dome(length(d) / r));
+        [loop] for (int k = 0; k < lobes; k++)
+        {
+            float3 q = frac(h.xyz * (k + 1) * float3(17.13, 31.71, 53.37) + h.wzy * 7.31);
+            float a = q.x * 6.2831853;
+            float2 lc = center + float2(cos(a), sin(a)) * r * lerp(0.35, 0.8, q.y);
+            float lr = r * lerp(0.35, 0.65, q.z);
+            v = max(v, core * lerp(0.65, 0.95, q.z) * Dome(length(p - lc) / lr));
+        }
+    }
+    return v;
+}
+
+/// セル(層積雲・高積雲・巻積雲): 1 - 最寄りの点までの距離
+float Cells2(float2 uv, int n, uint seed)
+{
+    float2 p = uv * n;
+    int2 ci = (int2)floor(p);
+    float d = 1e9;
+    [loop] for (int i = 0; i < 9; i++)
+    {
+        int2 c = ci + int2(i % 3 - 1, i / 3 - 1);
+        float2 r = c + 0.1 + 0.8 * Hash2(c, n, seed).xy - p;
+        d = min(d, dot(r, r));
+    }
+    return saturate(1 - sqrt(d) * 1.25);
+}
+
+/// 塊の地図 2048^2(繰り返す): R 小さな積雲、G 大きな積雲(雄大積雲)、B 積乱雲、A セル
+[numthreads(8, 8, 1)]
+void GenCells(uint3 id : SV_DispatchThreadID)
+{
+    float2 uv = (id.xy + 0.5) / 2048.0;
+    uint s = (uint)_FcGen.x;
+    _FcOut2D[id.xy] = float4(
+        Blobs(uv, 32, s + 1u, 0.22, 0.42, 0.25, 3),
+        Blobs(uv, 10, s + 2u, 0.25, 0.45, 0.2, 5),
+        Blobs(uv, 3, s + 3u, 0.12, 0.17, 0.6, 7),
+        Cells2(uv, 16, s + 4u));
+}
+
+/// 広域の気象の地図(繰り返す): R 対流(積雲・積乱雲)、G 下層の層状の雲、B 中層、A 上層。時間で少しずつ変わる
+[numthreads(8, 8, 1)]
+void GenWeather(uint3 id : SV_DispatchThreadID)
+{
+    float2 uv = (id.xy + 0.5) / 1024.0;
+    float t = _FcWeatherParams.w;
+    uint s = (uint)_FcGen.x;
+    float4 v = 0;
+    [unroll] for (int ch = 0; ch < 4; ch++)
+    {
+        float sum = 0, amp = 0.5;
+        int f = 3 + ch;
+        for (int o = 0; o < 5; o++)
+        {
+            sum += Perlin3(float3(uv * f, t * (1 + o * 0.5)), int3(f, f, 100000), s * 17u + ch * 31u + o) * amp;
+            amp *= 0.5; f *= 2;
+        }
+        v[ch] = saturate(0.5 + sum * 0.9);
+    }
+    _FcOut2D[id.xy] = v;
+}
+
+// ---------------- 雲の濃さ ----------------
+float4 ChannelMask(int c) { return float4(c == 0, c == 1, c == 2, c == 3); }
+
+/// 雲層ひとつの消散係数 [1/m]。pa = (絶対 x, 高度, 絶対 z)
+float LayerDensity(FcLayer L, float3 pa, bool detail)
+{
+    float h = pa.y;
+    float bottom = L.a.x, top = L.a.y;
+    float hn = (h - bottom) / (top - bottom);
+    if (hn <= 0 || hn >= 1) return 0;
+    int shape = (int)L.b.x;
+    float2 xz = pa.xz + L.d.xy;
+    float2 wd = _FcWind.xy, wc = float2(-wd.y, wd.x);
+    float wv = dot(_FcWeather.SampleLevel(s_linear_repeat_sampler, (xz + _FcWeatherParams.xy) * _FcWeatherParams.z, 0), ChannelMask((int)L.c.z));
+    float cov = saturate(L.a.z * lerp(0.4, 1.6, wv));
+    if (cov <= 0.002) return 0;
+
+    // 高さと雲量で決まる外形 g(0..1)
+    float g = 0;
+    float thick = top - bottom;
+    float hm = h - bottom;
+    // 塊の雲は、塊の地図を 3D ノイズでゆがめて立体のこぶにする
+    float2 warp = 0;
+    if (shape >= 1 && shape <= 3)
+    {
+        float4 wn = _FcShape.SampleLevel(s_linear_repeat_sampler, float3(xz.x, h * 1.5, xz.y) / (L.b.y * 3), 0);
+        warp = float2(wn.g - wn.b, wn.b - wn.a) * L.b.y * (shape == 1 ? 0.35 : 0.55);
+    }
+    if (shape == 2)
+    {
+        // 積雲: 塊の大きさに見合った高さ(幅と同じくらい)、平らな雲底、丸い頂
+        float2 cxz = xz + warp - wd * hm * 0.12;   // 上ほど風下へ傾く
+        float4 cells = _FcCells.SampleLevel(s_linear_repeat_sampler, cxz / L.c.x, 0);
+        float dev = L.c.y;
+        float kR = (1 - cov) * 0.85, kG = (1 - cov * dev) * 0.9;
+        float aR = saturate((cells.r - kR) / (1 - kR));
+        float aG = dev > 0.01 ? saturate((cells.g - kG) / (1 - kG)) : 0;
+        float topM = max(aR * L.c.x / 32 * 0.8 * lerp(0.7, 1.4, dev), aG * L.c.x / 10 * 0.75 * dev);
+        topM = min(topM, thick);
+        g = saturate((topM - hm) / (topM * 0.35 + 40)) * saturate(hm / 40);
+    }
+    else if (shape == 3)
+    {
+        // 積乱雲: 太い柱が圏界面まで伸び、上で風下へかなとこが広がる
+        float2 cxz = xz + warp - wd * hm * 0.08;
+        float bv = _FcCells.SampleLevel(s_linear_repeat_sampler, cxz / L.c.x, 0).b;
+        float k = 1 - cov;
+        float a = saturate((bv - k) / max(1 - k, 0.05));
+        float topH = lerp(0.55, 0.92, sqrt(a));
+        float tower = saturate((a - 0.04 - hn * 0.12) / 0.06) * saturate((topH - hn) / 0.1) * saturate(hm / 60);
+        float2 axz = xz + warp - wd * hm * 0.6;
+        float an = _FcCells.SampleLevel(s_linear_repeat_sampler, axz / L.c.x, 5.0).b;
+        float spread = saturate((an - k * 0.6) / 0.25);
+        float anvil = spread * smoothstep(0.74, 0.84, hn) * smoothstep(0.99, 0.9, hn);
+        g = max(tower, anvil);
+    }
+    else if (shape == 1)
+    {
+        // 層積雲・高積雲・巻積雲: 平たいレンズ形の塊が並ぶ
+        float a = _FcCells.SampleLevel(s_linear_repeat_sampler, (xz + warp) / L.c.x, 0).a;
+        float topF = saturate((a - (1 - cov)) / max(cov, 0.2));
+        topF = sqrt(topF);
+        g = saturate((topF * 0.55 - abs(hn - 0.45)) / 0.12);
+    }
+    else if (shape == 0)
+        g = smoothstep(0, 0.3, hn) * smoothstep(1, 0.5, hn);
+    else
+        g = smoothstep(0, 0.4, hn) * smoothstep(1, 0.6, hn);
+    if (g <= 0) return 0;
+
+    // 形のノイズ(風下へ引き伸ばす、巻雲は下ほど風下へ流れて尾を引く)
+    float stretch = L.c.w;
+    float2 sxz = xz;
+    if (stretch > 1.01) sxz = wd * (dot(xz, wd) / stretch) + wc * dot(xz, wc);
+    if (shape == 4) sxz += wd * (1 - hn) * thick * 3;
+    float vy = (shape == 0 || shape == 4) ? 3.0 : 1.0;
+    float3 sp = float3(sxz.x, h * vy + L.d.z, sxz.y) / L.b.y;
+    float4 sn = _FcShape.SampleLevel(s_linear_repeat_sampler, sp, 0);
+    float wf = sn.g * 0.625 + sn.b * 0.25 + sn.a * 0.125;
+    float base = saturate(Remap(sn.r, wf - 1, 1, 0, 1));
+    float d;
+    if (shape == 0 || shape == 4)
+    {
+        d = saturate(Remap(base * g, 1 - cov, 1, 0, 1));
+        if (d <= 0) return 0;
+        if (detail)
+        {
+            float3 dp = float3(sxz.x, h + L.d.z * 2, sxz.y) / L.b.z;
+            float4 dn = _FcDetail.SampleLevel(s_linear_repeat_sampler, dp, 0);
+            float df = dn.r * 0.625 + dn.g * 0.25 + dn.b * 0.125;
+            d = saturate(Remap(d, (1 - df) * L.b.w, 1, 0, 1));
+        }
+        return d * L.a.w;
+    }
+    // 塊の雲: 外形 g の面を、形のノイズ(もくもく)と侵食ノイズ(縁)で押し引きする
+    float puff = smoothstep(0.35, 0.95, sn.r * 0.5 + wf * 0.5);
+    float field = g - (1 - puff) * 0.55;
+    if (detail)
+    {
+        float3 dp = float3(sxz.x, h + L.d.z * 2, sxz.y) / L.b.z;
+        float4 dn = _FcDetail.SampleLevel(s_linear_repeat_sampler, dp, 0);
+        float df = smoothstep(0.3, 0.95, dn.r * 0.625 + dn.g * 0.25 + dn.b * 0.125);
+        float m = lerp(1 - df, df, saturate(hn * 5));   // 下はちぎれ、上はもくもく
+        field -= (1 - m) * L.b.w * 0.3;
+    }
+    else
+        field -= L.b.w * 0.15;
+    // 縁ほど薄く、奥へ行くほど濃い(光が透ける縁)
+    d = pow(saturate(field * 1.3), 2.2);
+    return d * L.a.w;
+}
+
+float BandDensity(int b, float3 pa, bool detail)
+{
+    float4 bi = _FcBands[b];
+    if (pa.y <= bi.x || pa.y >= bi.y) return 0;
+    float s = 0;
+    int first = (int)bi.z, count = (int)bi.w;
+    for (int i = 0; i < count; i++) s += LayerDensity(_FcLayers[first + i], pa, detail);
+    return s;
+}
+
+// ---------------- 幾何 ----------------
+/// カメラからの向き v の点の高度(地球の丸みを入れる)
+float Altitude(float3 v)
+{
+    float R = _FcCamAbs.w;
+    float y = _FcCamAbs.y + v.y;
+    float hx = v.x * v.x + v.z * v.z;
+    return (hx + y * (2 * R + y)) / (sqrt(hx + (R + y) * (R + y)) + R);
+}
+
+float3 AbsPoint(float3 dir, float t)
+{
+    float3 v = dir * t;
+    return float3(_FcCamAbs.x + v.x, Altitude(v), _FcCamAbs.z + v.z);
+}
+
+/// 高度 h の球と光線の交わり(近い方、遠い方)
+bool Sphere(float h, float3 dir, out float tn, out float tf)
+{
+    float R = _FcCamAbs.w, ca = _FcCamAbs.y;
+    float b = (R + ca) * dir.y;
+    float c = (ca - h) * (2 * R + ca + h);
+    float disc = b * b - c;
+    tn = tf = -1;
+    if (disc < 0) return false;
+    float sq = sqrt(disc);
+    float q = -b - (b >= 0 ? sq : -sq);
+    float t0 = q, t1 = abs(q) > 1e-6 ? c / q : 0;
+    tn = min(t0, t1); tf = max(t0, t1);
+    return true;
+}
+
+/// 雲の帯を光線が通る区間(最大 2 つ)
+int BandSegments(float hb, float ht, float3 dir, out float2 s0, out float2 s1)
+{
+    s0 = s1 = 0;
+    float inN, inF, outN, outF;
+    bool hitIn = Sphere(hb, dir, inN, inF);
+    bool hitOut = Sphere(ht, dir, outN, outF);
+    float ca = _FcCamAbs.y;
+    if (ca < hb)
+    {
+        if (!hitOut) return 0;
+        s0 = float2(max(inF, 0), outF); return 1;
+    }
+    if (ca > ht)
+    {
+        if (!hitOut || outF < 0) return 0;
+        if (hitIn && inN > 0) { s0 = float2(max(outN, 0), inN); s1 = float2(inF, outF); return 2; }
+        s0 = float2(max(outN, 0), outF); return 1;
+    }
+    if (hitIn && inN > 0) { s0 = float2(0, inN); s1 = float2(inF, outF); return 2; }
+    s0 = float2(0, outF); return 1;
+}
+
+float3 RayDir(float2 uv)
+{
+    float2 ndc = float2(uv.x * 2 - 1, uv.y * 2 - 1);   // HDRP の画素は下から
+    return normalize(_FcCamFwd.xyz + ndc.x * _FcCamRight.xyz + ndc.y * _FcCamUp.xyz);
+}
+
+// ---------------- 光 ----------------
+float HG(float c, float g)
+{
+    float g2 = g * g;
+    return (1 - g2) / (4 * PI * pow(max(1e-4, 1 + g2 - 2 * g * c), 1.5));
+}
+
+float Phase(float c, float k) { return lerp(HG(c, 0.8 * k), HG(c, -0.3 * k), 0.3) * 0.85 + 0.15 / (4 * PI); }
+
+/// 多重散乱の近似(何回か散った光は、弱く、通りやすく、向きを失う)
+float MultiScatter(float c, float od)
+{
+    float s = 0, a = 1, b = 1, k = 1;
+    [unroll] for (int i = 0; i < 4; i++) { s += a * Phase(c, k) * exp(-od * b); a *= 0.55; b *= 0.35; k *= 0.5; }
+    return s;
+}
+
+/// 同じ帯の中を光源へ向かって数歩
+float LightOD(int b, float3 pa, float jit)
+{
+    float od = 0, t = _FcLight.y * jit;
+    float3 sd = _FcSunDir.xyz;
+    int n = (int)_FcLight.x;
+    for (int i = 0; i < n; i++)
+    {
+        float s = _FcLight.y * (1 + i * 1.2);
+        float3 q = pa + sd * (t + s * 0.5);
+        od += BandDensity(b, q, false) * s;
+        t += s;
+    }
+    return od;
+}
+
+/// 雲の影の地図: 光源の向きの線が各帯を通る光学的厚さ
+float4 ShadowOD(float3 pa)
+{
+    float3 rel = pa - _FcShadowCenter.xyz;
+    float2 uv = float2(dot(rel, _FcShadowRight.xyz), dot(rel, _FcShadowUp.xyz)) / _FcShadowCenter.w + 0.5;
+    if (any(uv < 0) || any(uv > 1)) return 0;
+    return -log(max(_FcShadow.SampleLevel(s_linear_clamp_sampler, uv, 0), 1e-4));   // 地図は透過率
+}
+
+/// 帯 b より上の帯による光学的厚さ(雲が他の雲に落とす影)
+float UpperOD(float3 pa, int b)
+{
+    float4 od = ShadowOD(pa);
+    float s = 0;
+    int n = (int)_FcBandInfo.x;
+    for (int j = b + 1; j < n; j++) s += od[j];
+    return s;
+}
+
+// ---------------- 雲の影の地図 ----------------
+RWTexture2D<float4> _FcOutShadow;
+
+[numthreads(8, 8, 1)]
+void Shadow(uint3 id : SV_DispatchThreadID)
+{
+    float2 uv = (id.xy + 0.5) / _FcShadowSize.x;
+    float2 s = (uv - 0.5) * _FcShadowCenter.w;
+    float3 p0 = _FcShadowCenter.xyz + _FcShadowRight.xyz * s.x + _FcShadowUp.xyz * s.y;
+    float3 sd = _FcShadowDir.xyz;
+    float4 od = 0;
+    int n = (int)_FcBandInfo.x;
+    for (int b = 0; b < n; b++)
+    {
+        float hb = _FcBands[b].x, ht = _FcBands[b].y;
+        float l0 = (hb - p0.y) / sd.y, l1 = (ht - p0.y) / sd.y;
+        float len = min(l1 - l0, 40000);
+        float ds = len / 24;
+        float sum = 0;
+        for (int k = 0; k < 24; k++)
+        {
+            float3 q = p0 + sd * (l0 + (k + 0.5) * ds);
+            sum += BandDensity(b, q, false) * ds;
+        }
+        od[b] = sum;
+    }
+    _FcOutShadow[id.xy] = exp(-od);
+}
+
+// ---------------- レイマーチ ----------------
+RWTexture2D<float4> _FcOutColor;
+RWTexture2D<float> _FcOutDepth;
+Texture2D<float> _FcDepth;    // 雲の解像度に縮めた深度
+
+float StepAt(float t) { return clamp(_FcSteps.y * (1 + t / 2500), _FcSteps.y, _FcSteps.z); }
+
+float AirT(float t) { return exp(-t * _FcMaxDist.y); }
+float FarFade(float t) { return saturate((_FcMaxDist.x - t) / (_FcMaxDist.x * 0.25)); }
+
+float IGN(float2 p) { return frac(52.9829189 * frac(dot(p, float2(0.06711056, 0.00583715)))); }
+
+[numthreads(8, 8, 1)]
+void Trace(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)_FcTraceSize.x || id.y >= (uint)_FcTraceSize.y) return;
+    float2 pix = id.xy + 0.5;
+    float2 uv = pix * _FcTraceSize.zw;
+    float3 dir = RayDir(uv);
+    float raw = _FcDepth[id.xy];
+    float sceneDist = raw <= 1e-7 ? 1e12 : (1.0 / (_FcZParams.z * raw + _FcZParams.w)) / max(1e-4, dot(dir, _FcCamFwd.xyz));
+    float maxT = min(sceneDist, _FcMaxDist.x);
+    float gn, gf;
+    if (Sphere(0, dir, gn, gf) && gn > 0) maxT = min(maxT, gn);
+
+    // 帯ごとの区間を近い順に
+    float3 seg[2 * MAX_BANDS];
+    int ns = 0;
+    int nb = (int)_FcBandInfo.x;
+    for (int b = 0; b < nb; b++)
+    {
+        float2 s0, s1;
+        int k = BandSegments(_FcBands[b].x, _FcBands[b].y, dir, s0, s1);
+        if (k > 0) seg[ns++] = float3(s0, b);
+        if (k > 1) seg[ns++] = float3(s1, b);
+    }
+    for (int i = 1; i < ns; i++)
+        for (int j = i; j > 0 && seg[j - 1].x > seg[j].x; j--) { float3 tmp = seg[j]; seg[j] = seg[j - 1]; seg[j - 1] = tmp; }
+
+    float jitter = IGN(pix + 5.588238 * fmod(_FcFrame.x, 64));
+    float cosT = dot(dir, _FcSunDir.xyz);
+    float T = 1, alpha = 0, depthSum = 0, depthW = 0;
+    float3 L = 0;
+    int samples = 0, maxS = (int)_FcSteps.x;
+    for (int k = 0; k < ns; k++)
+    {
+        int band = (int)seg[k].z;
+        float t = seg[k].x, tEnd = min(seg[k].y, maxT);
+        if (t >= tEnd) continue;
+        t += StepAt(t) * jitter;
+        float4 bi = _FcBands[band];
+        [loop] while (t < tEnd && samples < maxS && T > 0.004)
+        {
+            float step = StepAt(t);
+            float3 pa = AbsPoint(dir, t);
+            samples++;
+            float dc = BandDensity(band, pa, false);
+            if (dc <= 0) { t += step * 2.0; continue; }
+            float sig = t < _FcSteps.w ? BandDensity(band, pa, true) : dc;
+            if (sig > 1e-6)
+            {
+                float upper = UpperOD(pa, band);
+                float od = LightOD(band, pa, frac(jitter + samples * 0.618034)) + upper * 0.5;
+                float hn = saturate((pa.y - bi.x) / (bi.y - bi.x));
+                float3 amb = lerp(_FcAmbBottom.rgb, _FcAmbTop.rgb, hn) * lerp(0.35, 1.0, exp(-upper * 0.3)) * lerp(0.4, 1.0, exp(-od * 0.12));
+                // 粉の効果: 雲の縁の浅い所は前方へ散らない分だけ暗い
+                float powder = lerp(1, 1 - exp(-sig * 300), saturate(1 - cosT) * 0.3);
+                float3 S = _FcSunColor.rgb * MultiScatter(cosT, od) * powder + amb;
+                float tr = exp(-sig * step);
+                float air = AirT(t), fade = FarFade(t);
+                // 遠い雲はかすみの色に近づく(透けはしない)。描く距離の端でだけ消える
+                L += T * (1 - tr) * fade * (S * air + _FcHaze.rgb * (1 - air));
+                float dT = T * (1 - tr);
+                alpha += dT * fade;
+                depthSum += t * dT; depthW += dT;
+                T *= tr;
+            }
+            t += step;
+        }
+    }
+    _FcOutColor[id.xy] = float4(L * _FcMaxDist.z, 1 - alpha);
+    _FcOutDepth[id.xy] = depthW > 1e-4 ? depthSum / depthW : _FcMaxDist.x;
+}
+
+// ---------------- 時間方向の積み重ね ----------------
+Texture2D<float4> _FcCurColor;
+Texture2D<float> _FcCurDepth;
+Texture2D<float4> _FcHistColor;
+
+[numthreads(8, 8, 1)]
+void Temporal(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)_FcTraceSize.x || id.y >= (uint)_FcTraceSize.y) return;
+    float4 c = _FcCurColor[id.xy];
+    float d = _FcCurDepth[id.xy];
+    float4 m1 = 0, m2 = 0;
+    for (int y = -1; y <= 1; y++)
+        for (int x = -1; x <= 1; x++)
+        {
+            float4 n = _FcCurColor[clamp((int2)id.xy + int2(x, y), 0, (int2)_FcTraceSize.xy - 1)];
+            m1 += n; m2 += n * n;
+        }
+    m1 /= 9; m2 /= 9;
+    float4 sd = sqrt(max(0, m2 - m1 * m1));
+    float4 lo = m1 - sd * 1.5, hi = m1 + sd * 1.5;
+
+    float4 o = c;
+    if (_FcTemporal.y > 0)
+    {
+        float2 uv = (id.xy + 0.5) * _FcTraceSize.zw;
+        float3 dir = RayDir(uv);
+        float3 pr = d >= _FcMaxDist.x * 0.99 ? dir : dir * d + _FcCamDelta.xyz;
+        float vz = dot(pr, _FcPrevFwd.xyz);
+        if (vz > 0)
+        {
+            float2 ndc = float2(dot(pr, _FcPrevRight.xyz), dot(pr, _FcPrevUp.xyz)) / vz;
+            float2 puv = ndc * 0.5 + 0.5;
+            if (all(puv >= 0) && all(puv <= 1))
+            {
+                float4 h = clamp(_FcHistColor.SampleLevel(s_linear_clamp_sampler, puv, 0), lo, hi);
+                o = lerp(c, h, _FcTemporal.x);
+            }
+        }
+    }
+    _FcOutColor[id.xy] = o;
+}
+
+// ---------------- 問い合わせ(雲の中か) ----------------
+StructuredBuffer<float4> _FcProbeIn;
+RWStructuredBuffer<float> _FcProbeOut;
+float4 _FcProbeCount;
+
+[numthreads(64, 1, 1)]
+void Probe(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)_FcProbeCount.x) return;
+    float3 pa = _FcProbeIn[id.x].xyz;
+    float s = 0;
+    int n = (int)_FcBandInfo.x;
+    for (int b = 0; b < n; b++) s += BandDensity(b, pa, true);
+    _FcProbeOut[id.x] = s;
+}

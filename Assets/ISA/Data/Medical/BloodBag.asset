@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 007408c5e6ce6e54dbd0218435b8e887, type: 3}
+  m_Name: BloodBag
+  m_EditorClassIdentifier: Assembly-CSharp::MedicalItemDef
+  displayName: "\u8F38\u8840\u7528\u8840\u6DB2"
+  shortName: "\u8F38\u8840"
+  icon: {fileID: 0}
+  description: "\u5931\u3063\u305F\u8840\u6DB2\u3092\u3001\u6642\u9593\u3092\u304B\u3051\u3066\u623B\u3059\u3002"
+  maxStack: 2
+  worldModel: {fileID: 0}
+  kind: 4
+  useTime: 0
+  bloodAmount: 0
+  infusionTime: 0

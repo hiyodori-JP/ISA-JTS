@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db899996b6fe4898886c3b6256041dd9, type: 3}
+  m_Name: SoundData
+  m_EditorClassIdentifier: 
+  masterVolume: 1
+  gunsVolume: 1
+  impactsVolume: 1
+  footstepsVolume: 1
+  foleyVolume: 1
+  playerVolume: 1
+  ambientVolume: 1
+  limiter: 1
+  limiterCeilingDb: -1
+  limiterRelease: 0.2
+  hearingDamage: 0
+  hearingThreshold: 0.3
+  hearingDamagePerShot: 0.03
+  hearingEnclosedMultiplier: 3
+  hearingRecoveryPerSecond: 0.1
+  muffleCutoff: 900
+  muffleDb: 12
+  tinnitusStart: 0.35
+  tinnitusVolume: 0.04
+  tinnitusFrequency: 4800
+  impactClips:
+    concrete: []
+    grass: []
+    dirt: []
+    wood: []
+    metal: []
+    flesh: []
+    fallback: []
+  impactVolume: 0.7
+  impactReferenceDistance: 3
+  impactMaxDistance: 150
+  impactHearingRadius: 20
+  nearImpactRadius: 4
+  nearImpactBoost: 1.8
+  nearImpactClips: []
+  nearImpactVolume: 0.6
+  ricochetClips: []
+  ricochetVolume: 0.6
+  ricochetReferenceDistance: 5
+  ricochetMaxDistance: 200
+  occludedVolume: 0.45
+  occludedCutoff: 1200
+  occlusionCheckInterval: 0.1
+  occlusionFadeTime: 0.15
+  ambientLoops: []
+  ambientOneShots: []
+  ambientOneShotVolume: 0.5
+  ambientOneShotInterval: {x: 4, y: 12}
+  ambientOneShotDistance: {x: 15, y: 60}

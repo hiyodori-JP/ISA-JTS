@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a52d5d3c7120a0498bf554163ee7459, type: 3}
+  m_Name: M4A1_RearIron
+  m_EditorClassIdentifier: Assembly-CSharp::AttachmentDef
+  displayName: M4A1 Rear IronSight
+  shortName: M4A1 Rear IronSight
+  icon: {fileID: 0}
+  description: 
+  maxStack: 1
+  worldModel: {fileID: 0}
+  slot: 0
+  prefab: {fileID: 5331182082131745080, guid: b30ae82e1a4e5a74f9adeb3b372de411, type: 3}
+  mountPointName: Socket_MountPoint
+  scale: 1
+  positionOffset: {x: 0, y: 0, z: 0}
+  rotationOffset: {x: 0, y: 0, z: 0}
+  defaultRailPosition: 0.023
+  weight: 0.45
+  recoilMultiplier: 1
+  adsTimeMultiplier: 1.1
+  swayMultiplier: 1.05
+  muzzleVelocityMultiplier: 1
+  loudnessMultiplier: 1
+  muzzleFlashMultiplier: 1
+  lengthAdd: 0
+  fireSound: {fileID: 0}
+  fireSoundFar: {fileID: 0}
+  fireSoundVariations: []
+  fireSoundFarVariations: []
+  isIron: 1
+  ironSightDistance: 0.1
+  isOptic: 0
+  optic:
+    adsFOV: 60
+    adsSensitivityMultiplier: 0.3
+    eyeRelief: 0.05
+    usePipScope: 0
+    scopeMagnification: 4
+    pipScopeFOV: 0
+    scopeImageShiftGain: 0.3
+    maskRadius: 0.5
+    scopeOverscan: 1
+    reticleTexture: {fileID: 2800000, guid: 2a6661adf33c178488b2da71ce22e3a2, type: 3}
+    reticleScale: 1
+    reticleBrightness: 1
+    reticleOffsetX: 0
+    reticleOffsetY: 0
+    scopeBrightness: 0.9
+    scopeEdgeDarkness: 1
+    scopeEdgeDarkStart: 0.5
+    scopeEyeReliefTolerance: 0.4
+    scopeEyeReliefMinScale: 0.1
+    scopeEyeBox: 0.01
+    scopeVignetteShiftGain: 2
+    scopeVignetteSoftness: 0.1
+    scopeVignetteStrength: 1
+    scopeRecoilEyeInfluence: 1
+    scopeCalibrateLateral: 0
+    scopeTubeDepth: 0.075
+    scopeTubeColor: {r: 0.028301895, g: 0.028301895, b: 0.028301895, a: 1}
+    scopeVignetteColor: {r: 0, g: 0, b: 0, a: 1}
+    scopeParallaxGain: 0
+    scopeParallaxFreeDistance: 100
+    scopeParallaxMax: 1
+    scopeFarClip: 3.4028235e+38
+    scopeShadows: 1
+    scopeLightEffects: 1
+    scopeResolutionScale: 1
+    scopeMaxResolution: 1024
+    scopeFastAntialiasing: 0
+    scopeNoAntialiasing: 0
+    scopeLodBias: 1
+    scopeTerrainPixelErrorScale: 1.5
+    adsBlurScopeStrength: 1
+    adsBlurScopeFullDistance: 0.5
+    adsBlurScopeEndDistance: 1

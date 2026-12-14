@@ -1,0 +1,184 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e9d6629434d5e94ca0761fb91e5cdd1, type: 3}
+  m_Name: PlayerData
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDef
+  walkSpeed: 1.5
+  crouchSpeed: 1
+  proneSpeed: 0.4
+  sprintSpeed: 3.5
+  adsMoveSpeedMultiplier: 0.7
+  strafeSpeedMultiplier: 0.8
+  backwardSpeedMultiplier: 0.6
+  acceleration: 12
+  sprintAcceleration: 2.5
+  deceleration: 12
+  accelRampTime: 0
+  airAcceleration: 2
+  uphillSpeedMultiplier: 0.6
+  downhillSpeedMultiplier: 1.1
+  slideAcceleration: 1
+  mouseSensitivity: 1
+  minVerticalAngle: -80
+  maxVerticalAngle: 85
+  standCameraHeight: 1.6
+  crouchCameraHeight: 1.1
+  proneCameraHeight: 0.6
+  cameraHeightFollowsHead: 1
+  headBoneToEyeHeight: 0.1
+  headHeightFollowTime: 0.25
+  stanceHeadFollowTime: 0.05
+  stanceHeadFollowDuration: 0.8
+  cameraForwardOffset: 0.2
+  crouchCameraForwardOffset: 0.4
+  proneCameraForwardOffset: 0
+  headFollowsSpine: 1
+  armIK: 1
+  spineJointDepths: {x: 0.66, y: 0.5, z: 0.5, w: 0.18}
+  handAutoAlign: 1
+  gripPalmOffset: 0.5
+  rightHandFingerDirection: {x: 0, y: 0, z: 1}
+  rightHandBackDirection: {x: 1, y: 0, z: 0}
+  leftHandFingerDirection: {x: 0.5, y: 0, z: 0.85}
+  leftHandBackDirection: {x: 0, y: -1, z: 0}
+  rightThumbCurl: 0.5
+  rightIndexCurl: 0.35
+  rightFingerCurl: 0.85
+  leftThumbCurl: 0.4
+  leftIndexCurl: 0.6
+  leftFingerCurl: 0.7
+  footIK: 1
+  footMaxAdjust: 0.4
+  footAlignToGround: 0.8
+  footFollowTime: 0.08
+  hipWaistBend: 1
+  hipSpinePitchFollow: 1
+  hipSpineShares: {x: 0.45, y: 0.35, z: 0.2, w: 0}
+  lookUpWithNeck: 1
+  lookUpSpineShares: {x: 0.15, y: 0.15, z: 0.1, w: 0.6}
+  adsWaistBend: 1
+  adsSpinePitchFollow: 1
+  adsSpineShares: {x: 0.45, y: 0.35, z: 0.2, w: 0}
+  adsMinVerticalAngle: -70
+  adsMaxVerticalAngle: 70
+  normalFOV: 70
+  stepLengthWalk: 0.7
+  stepLengthSprint: 1.1
+  stepLengthCrouch: 0.5
+  stepLengthProne: 0.35
+  bobVerticalWalk: 0.04
+  bobVerticalSprint: 0.08
+  bobVerticalCrouch: 0.02
+  bobVerticalProne: 0.01
+  bobPitchSprint: 0.5
+  bobHorizontalRatio: 0
+  bobRollPerCm: 0
+  adsBobScale: 0.2
+  adsToggleCooldown: 0.15
+  landMinFallHeight: 0.4
+  landImpactMinSpeed: 3
+  landDipPerSpeed: 0.05
+  landDipMax: 0.25
+  headSpringFrequency: 1.75
+  headSpringDamping: 0.7
+  landPitchPerSpeed: 3
+  landPitchMax: 15
+  landSlowdownPerSpeed: 0.1
+  landSlowdownMultiplier: 1
+  bodyModelOffset: {x: 0, y: 0, z: 0.1}
+  bodyModelYaw: 0
+  standHeight: 1.7
+  crouchHeight: 1.2
+  proneHeight: 0.7
+  standRadius: 0.35
+  crouchRadius: 0.35
+  proneRadius: 0.35
+  crouchTransitionTime: 0.3
+  proneTransitionTime: 1
+  jumpHeight: 0.8
+  jumpTakeoffDip: 0.04
+  jumpTakeoffPitch: 1.5
+  gravity: -9.8
+  jumpCooldown: 1.5
+  coyoteTime: 0.1
+  jumpBufferTime: 0.12
+  landJumpRecovery: 0.35
+  landJumpRecoveryPerSpeed: 0.04
+  jumpStaminaCost: 15
+  maxFallSpeed: -15
+  fallGravityMultiplier: 1.5
+  maxStamina: 100
+  sprintStaminaCost: 5
+  staminaRegenRate: 5
+  staminaRegenDelay: 1.5
+  staminaRedThreshold: 20
+  leanAngle: -20
+  leanSpeed: 8
+  leanOffset: 0.2
+  leanBendsBody: 1
+  leanSpineShares: {x: 0.6, y: 0.25, z: 0.15, w: 0}
+  leanExtraOffset: 0
+  leanHeadOffset: 0.2
+  leanMaxBendAngle: 40
+  leanWallCheck: 1
+  leanHeadRadius: 0.15
+  animSmoothSpeed: 10
+  animMinMoveTime: 0.35
+  moveBlendSmoothTime: 0.12
+  useFirstPersonBody: 1
+  footstepVolume: 0.5
+  footstepPitchMin: 0.9
+  footstepPitchMax: 1.1
+  walkConcreteClips: []
+  walkGrassClips: []
+  walkWoodClips: []
+  walkMetalClips: []
+  walkDefaultClips:
+  - {fileID: 8300000, guid: 1f0199a4c6005ec4abbb302f71bc036d, type: 3}
+  sprintConcreteClips: []
+  sprintGrassClips: []
+  sprintWoodClips: []
+  sprintMetalClips: []
+  sprintDefaultClips:
+  - {fileID: 8300000, guid: ecd647025e0a3c04fbd5829fff509e09, type: 3}
+  jumpConcreteClips: []
+  jumpGrassClips: []
+  jumpWoodClips: []
+  jumpMetalClips: []
+  jumpDefaultClips:
+  - {fileID: 8300000, guid: 8420cf17e21d6354a98e6ef6d19dc9cc, type: 3}
+  jumpVolume: 0.7
+  landConcreteClips: []
+  landGrassClips: []
+  landWoodClips: []
+  landMetalClips: []
+  landDefaultClips:
+  - {fileID: 8300000, guid: 3d8f480d252db9449b2f978284506f8e, type: 3}
+  landVolume: 1
+  gearClips: []
+  gearVolume: 0.3
+  gearSprintMultiplier: 1.6
+  gearDelay: 0.05
+  breathInClips: []
+  breathOutClips: []
+  breathVolume: 0.35
+  breathStartStamina: 0.6
+  breathCycle: {x: 1.2, y: 3}
+  breathAdsScale: 0.4
+  footstepHearingRadius: 15
+  itemUseSpeedMultiplier: 0.5
+  turnAroundBody: 1
+  proneMaxTurnSpeed: 90
+  animTraceLog: 0
+  footSync: 1
+  footSyncMin: 0.45
+  footSyncMax: 1.3

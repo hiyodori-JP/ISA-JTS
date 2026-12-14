@@ -1,0 +1,27 @@
+{
+    "name": "ISA.World.Editor",
+    "rootNamespace": "ISA.World.Editor",
+    "references": [
+        "ISA.Core",
+        "ISA.World",
+        "ISA.Air",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.HighDefinition.Runtime",
+        "Unity.Mathematics",
+        "ISA.Net",
+        "ISA.Game",
+        "FishNet.Runtime",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,11411 @@
+{
+ "displayName": "F-16C Block 52",
+ "mass": {
+  "emptyMass": 8900.0,
+  "fuelCapacity": 3200.0,
+  "payload": 400.0,
+  "centreOfGravity": {
+   "x": 0.0,
+   "y": 1.64,
+   "z": 0.0
+  },
+  "inertiaPitch": 75700.0,
+  "inertiaYaw": 85500.0,
+  "inertiaRoll": 12900.0
+ },
+ "aero": {
+  "wingArea": 27.9,
+  "wingSpan": 9.96,
+  "liftSlope": 5.4,
+  "liftMax": 1.7,
+  "stallAngle": 28.0,
+  "stallWidth": 8.0,
+  "flapLift": 0.55,
+  "dragZero": 0.0175,
+  "inducedDrag": 0.09,
+  "autoFlaps": true
+ },
+ "engine": {
+  "count": 1,
+  "thrustMilitary": 90000.0,
+  "thrustAfterburner": 160000.0,
+  "ramMilitaryA": -0.35,
+  "ramMilitaryB": 0.24,
+  "ramAfterburnerA": -0.25,
+  "ramAfterburnerB": 0.24,
+  "idleRpm": 0.68,
+  "startTime": 40.0,
+  "jfsTime": 8.0,
+  "shutdownTime": 9.0
+ },
+ "control": {
+  "maxG": 9.0,
+  "maxAoa": 25.2,
+  "maxRollRate": 308.0,
+  "aoaGStart": 15.0,
+  "landingGains": true,
+  "cat3Aoa": 16.0,
+  "fullControlPressure": 2500.0,
+  "gearAoa": 21.0,
+  "gearAoaKnee": 18.0,
+  "cat3Roll": 0.6,
+  "gearRoll": 0.55,
+  "rudderFadeStart": 14.0,
+  "rollOnPath": true
+ },
+ "gear": {
+  "maxSinkRate": 9.0,
+  "wheels": [
+   {
+    "position": {
+     "x": 0.0,
+     "y": -0.16,
+     "z": 3.25
+    },
+    "steer": 45.0,
+    "brake": false
+   },
+   {
+    "position": {
+     "x": -1.105,
+     "y": -0.16,
+     "z": -0.79
+    },
+    "steer": 0.0,
+    "brake": true
+   },
+   {
+    "position": {
+     "x": 1.105,
+     "y": -0.16,
+     "z": -0.79
+    },
+    "steer": 0.0,
+    "brake": true
+   }
+  ]
+ },
+ "structure": {
+  "radarSection": 1.5,
+  "crashImpactSpeed": 5.0,
+  "points": [
+   {
+    "x": 0.0,
+    "y": 1.85,
+    "z": 7.8
+   },
+   {
+    "x": 0.0,
+    "y": 1.38,
+    "z": -5.7
+   },
+   {
+    "x": -4.82,
+    "y": 1.95,
+    "z": -1.4
+   },
+   {
+    "x": 4.82,
+    "y": 1.95,
+    "z": -1.4
+   },
+   {
+    "x": 0.0,
+    "y": 1.05,
+    "z": 1.0
+   },
+   {
+    "x": 0.0,
+    "y": 5.2,
+    "z": -5.9
+   },
+   {
+    "x": 0.0,
+    "y": 3.23,
+    "z": 4.0
+   }
+  ]
+ },
+ "placeholder": {
+  "show": false,
+  "length": 15.06
+ },
+ "fx": {
+  "nozzles": [
+   {
+    "x": 0.0,
+    "y": 1.965,
+    "z": -5.68
+   }
+  ],
+  "wingtip": {
+   "x": 4.83,
+   "y": 1.95,
+   "z": -1.9
+  },
+  "strakes": true,
+  "strake": {
+   "x": 0.95,
+   "y": 2.18,
+   "z": 0.9
+  },
+  "body": {
+   "x": 0.0,
+   "y": 1.95,
+   "z": -0.4
+  },
+  "contrailHeight": 8000.0,
+  "bingoFuel": 680.0
+ },
+ "hands": {
+  "stick": {
+   "x": 0.29,
+   "y": 2.3,
+   "z": 4.58
+  },
+  "throttle": {
+   "x": -0.41,
+   "y": 2.28,
+   "z": 4.49
+  },
+  "throttleAxle": {
+   "x": -0.491,
+   "y": 2.155,
+   "z": 4.547
+  },
+  "throttleSwing": 26.0
+ },
+ "combat": {
+  "arsenal": "Configs/Weapons/ISA_FC_Weapons.conf",
+  "radar": {},
+  "gun": {
+   "muzzle": {
+    "x": -0.759,
+    "y": 2.164,
+    "z": 3.059
+   }
+  },
+  "stations": [
+   {
+    "number": 1,
+    "allowed": "AIM120C,AIM9M,AIM9X",
+    "position": {
+     "x": -4.697,
+     "y": 1.979,
+     "z": -1.307
+    },
+    "missile": {
+     "x": -0.01,
+     "y": 0.0,
+     "z": -0.1
+    },
+    "hang": {
+     "x": -1.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   },
+   {
+    "number": 2,
+    "allowed": "AIM120C,AIM9M,AIM9X",
+    "position": {
+     "x": -3.983,
+     "y": 1.97,
+     "z": -1.55
+    },
+    "rail": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_Rail.et",
+    "missile": {
+     "x": 0.0,
+     "y": -0.425,
+     "z": 0.37
+    },
+    "hang": {
+     "x": 0.0,
+     "y": -1.0,
+     "z": 0.0
+    }
+   },
+   {
+    "number": 3,
+    "allowed": "AIM120C,AIM9M,AIM9X,MK82,MK82X3,MK84,GBU38,GBU31,GBU12,GBU12X2,GBU10,GBU24,AGM65D,AGM65E,AGM65G,AGM65H,AGM65K,AGM65L,AGM65DX2,AGM65DX3,AGM65HX2,AGM65HX3,AGM88C,AGM88E,AGM88G",
+    "position": {
+     "x": -3.037,
+     "y": 1.958,
+     "z": -0.999
+    },
+    "rail": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_Rail.et",
+    "missile": {
+     "x": 0.0,
+     "y": -0.425,
+     "z": 0.37
+    },
+    "hang": {
+     "x": 0.0,
+     "y": -1.0,
+     "z": 0.0
+    },
+    "pylon": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_Pylon.et",
+    "drop": 0.46
+   },
+   {
+    "number": 4,
+    "allowed": "MK82X3,MK84,GBU38,GBU31,GBU12,GBU12X2,GBU10,GBU24,TK370,AGM88C,AGM88E,AGM88G",
+    "position": {
+     "x": -2.0,
+     "y": 1.948,
+     "z": -0.88
+    },
+    "pylon": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_Pylon.et",
+    "drop": 0.46
+   },
+   {
+    "number": 5,
+    "allowed": "ASQ213",
+    "position": {
+     "x": -0.493,
+     "y": 1.195,
+     "z": 2.7
+    },
+    "drop": 0.335,
+    "label": "5L"
+   },
+   {
+    "number": 5,
+    "allowed": "TK300",
+    "position": {
+     "x": 0.0,
+     "y": 1.109,
+     "z": -0.591
+    },
+    "drop": 0.17
+   },
+   {
+    "number": 5,
+    "allowed": "AAQ33",
+    "position": {
+     "x": 0.492,
+     "y": 1.195,
+     "z": 2.7
+    },
+    "drop": 0.335,
+    "label": "5R"
+   },
+   {
+    "number": 6,
+    "allowed": "MK82X3,MK84,GBU38,GBU31,GBU12,GBU12X2,GBU10,GBU24,TK370,AGM88C,AGM88E,AGM88G",
+    "position": {
+     "x": 2.0,
+     "y": 1.948,
+     "z": -0.88
+    },
+    "pylon": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_Pylon.et",
+    "drop": 0.46
+   },
+   {
+    "number": 7,
+    "allowed": "AIM120C,AIM9M,AIM9X,MK82,MK82X3,MK84,GBU38,GBU31,GBU12,GBU12X2,GBU10,GBU24,AGM65D,AGM65E,AGM65G,AGM65H,AGM65K,AGM65L,AGM65DX2,AGM65DX3,AGM65HX2,AGM65HX3,AGM88C,AGM88E,AGM88G",
+    "position": {
+     "x": 3.038,
+     "y": 1.959,
+     "z": -0.999
+    },
+    "rail": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_Rail.et",
+    "missile": {
+     "x": 0.0,
+     "y": -0.425,
+     "z": 0.37
+    },
+    "hang": {
+     "x": 0.0,
+     "y": -1.0,
+     "z": 0.0
+    },
+    "pylon": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_Pylon.et",
+    "drop": 0.46
+   },
+   {
+    "number": 8,
+    "allowed": "AIM120C,AIM9M,AIM9X",
+    "position": {
+     "x": 3.982,
+     "y": 1.97,
+     "z": -1.55
+    },
+    "rail": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_Rail.et",
+    "missile": {
+     "x": 0.0,
+     "y": -0.425,
+     "z": 0.37
+    },
+    "hang": {
+     "x": 0.0,
+     "y": -1.0,
+     "z": 0.0
+    }
+   },
+   {
+    "number": 9,
+    "allowed": "AIM120C,AIM9M,AIM9X",
+    "position": {
+     "x": 4.697,
+     "y": 1.979,
+     "z": -1.307
+    },
+    "missile": {
+     "x": 0.01,
+     "y": 0.0,
+     "z": -0.1
+    },
+    "hang": {
+     "x": 1.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  ],
+  "presets": [
+   {
+    "name": "CAP: 4x AIM-120C, 2x AIM-9X, 2 tanks, TGP",
+    "stores": "AIM120C,AIM9X,AIM120C,TK370,,,AAQ33,TK370,AIM120C,AIM9X,AIM120C"
+   },
+   {
+    "name": "CAP LONG: 4x AIM-120C, 2x AIM-9X, 3 tanks, TGP",
+    "stores": "AIM120C,AIM9X,AIM120C,TK370,,TK300,AAQ33,TK370,AIM120C,AIM9X,AIM120C"
+   },
+   {
+    "name": "INTERCEPT: 4x AIM-120C, 2x AIM-9X, centre tank (light)",
+    "stores": "AIM9X,AIM120C,AIM120C,,,TK300,,,AIM120C,AIM120C,AIM9X"
+   },
+   {
+    "name": "DOGFIGHT: 4x AIM-9X, 2x AIM-120C",
+    "stores": "AIM120C,AIM9X,AIM9X,,,,,,AIM9X,AIM9X,AIM120C"
+   },
+   {
+    "name": "SWING: 2x GBU-12, 2x AIM-120C (+2 on 3/7), 2x AIM-9X, centre tank, TGP",
+    "stores": "AIM120C,AIM9X,AIM120C,GBU12,,TK300,AAQ33,GBU12,AIM120C,AIM9X,AIM120C"
+   },
+   {
+    "name": "JDAM: 2x GBU-31, 2 tanks, TGP",
+    "stores": "AIM120C,AIM9X,GBU31,TK370,,,AAQ33,TK370,GBU31,AIM9X,AIM120C"
+   },
+   {
+    "name": "JDAM LIGHT: 4x GBU-38, centre tank, TGP",
+    "stores": "AIM120C,AIM9X,GBU38,GBU38,,TK300,AAQ33,GBU38,GBU38,AIM9X,AIM120C"
+   },
+   {
+    "name": "LASER: 4x GBU-12 (TER), 2 tanks, TGP",
+    "stores": "AIM120C,AIM9X,GBU12X2,TK370,,,AAQ33,TK370,GBU12X2,AIM9X,AIM120C"
+   },
+   {
+    "name": "BUNKER: 2x GBU-24, 2 tanks, TGP",
+    "stores": "AIM120C,AIM9X,GBU24,TK370,,,AAQ33,TK370,GBU24,AIM9X,AIM120C"
+   },
+   {
+    "name": "CAS: 2x AGM-65L, 2x GBU-12, centre tank, TGP",
+    "stores": "AIM120C,AIM9X,AGM65L,GBU12,,TK300,AAQ33,GBU12,AGM65L,AIM9X,AIM120C"
+   },
+   {
+    "name": "ANTI ARMOUR: 6x AGM-65D (LAU-88), 2 tanks, TGP",
+    "stores": "AIM120C,AIM9X,AGM65DX3,TK370,,,AAQ33,TK370,AGM65DX3,AIM9X,AIM120C"
+   },
+   {
+    "name": "SEAD: 2x AGM-88E, 2 tanks, HTS, TGP",
+    "stores": "AIM120C,AIM9X,AGM88E,TK370,ASQ213,,AAQ33,TK370,AGM88E,AIM9X,AIM120C"
+   },
+   {
+    "name": "DEAD: 4x AGM-88G, centre tank, HTS, TGP",
+    "stores": "AIM120C,AIM9X,AGM88G,AGM88G,ASQ213,TK300,AAQ33,AGM88G,AGM88G,AIM9X,AIM120C"
+   },
+   {
+    "name": "BOMBS: 6x Mk-82 (TER), 2 tanks",
+    "stores": "AIM120C,AIM9X,MK82X3,TK370,,,AAQ33,TK370,MK82X3,AIM9X,AIM120C"
+   },
+   {
+    "name": "CLEAN",
+    "stores": ",,,,,,,,,,"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_StabL.et",
+   "hinge": {
+    "x": -1.9,
+    "y": 1.955,
+    "z": -4.747
+   },
+   "axis": {
+    "x": 1.0,
+    "y": -0.0,
+    "z": -0.0
+   },
+   "pitch": 21.0,
+   "roll": -5.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_StabR.et",
+   "hinge": {
+    "x": 1.9,
+    "y": 1.955,
+    "z": -4.747
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "pitch": 21.0,
+   "roll": 5.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_FlaperonL.et",
+   "hinge": {
+    "x": -2.26,
+    "y": 2.0198,
+    "z": -1.8622
+   },
+   "axis": {
+    "x": 0.9879,
+    "y": -0.01,
+    "z": 0.155
+   },
+   "roll": -20.0,
+   "flaps": -20.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_FlaperonR.et",
+   "hinge": {
+    "x": 2.26,
+    "y": 2.0198,
+    "z": -1.8622
+   },
+   "axis": {
+    "x": 0.9879,
+    "y": 0.01,
+    "z": -0.155
+   },
+   "roll": 20.0,
+   "flaps": -20.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_LefL.et",
+   "hinge": {
+    "x": -2.95,
+    "y": 2.0487,
+    "z": -0.5116
+   },
+   "axis": {
+    "x": 0.8051,
+    "y": -0.007,
+    "z": 0.5931
+   },
+   "aoa": 1.38,
+   "min": -2.0,
+   "max": 25.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_LefR.et",
+   "hinge": {
+    "x": 2.95,
+    "y": 2.0487,
+    "z": -0.5116
+   },
+   "axis": {
+    "x": 0.8051,
+    "y": 0.007,
+    "z": -0.5931
+   },
+   "aoa": 1.38,
+   "min": -2.0,
+   "max": 25.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_Rudder.et",
+   "hinge": {
+    "x": 0.0,
+    "y": 3.076,
+    "z": -4.682
+   },
+   "axis": {
+    "x": 0.0,
+    "y": 0.8201,
+    "z": -0.5722
+   },
+   "yaw": -28.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_NoseGear.et",
+   "hinge": {
+    "x": 0.0,
+    "y": 1.141,
+    "z": 2.93
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "retract": 125.0,
+   "gear": true
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_MainGearL.et",
+   "hinge": {
+    "x": -0.58,
+    "y": 1.211,
+    "z": -0.786
+   },
+   "axis": {
+    "x": -0.8453,
+    "y": 0.5289,
+    "z": 0.0756
+   },
+   "retract": 113.31,
+   "gear": true
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_MainGearR.et",
+   "hinge": {
+    "x": 0.58,
+    "y": 1.211,
+    "z": -0.786
+   },
+   "axis": {
+    "x": -0.8453,
+    "y": -0.5289,
+    "z": -0.0756
+   },
+   "retract": 113.31,
+   "gear": true
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_NoseDoor.et",
+   "hinge": {
+    "x": 0.272,
+    "y": 1.147,
+    "z": 2.2
+   },
+   "axis": {
+    "x": 0.0,
+    "y": 0.021,
+    "z": 0.9998
+   },
+   "door": 90.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_MainDoors.et",
+   "hinge": {
+    "x": -0.644,
+    "y": 1.621,
+    "z": -0.467
+   },
+   "axis": {
+    "x": 0.083,
+    "y": -0.0,
+    "z": -0.9966
+   },
+   "door": 65.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_Throttle.et",
+   "hinge": {
+    "x": -0.491,
+    "y": 2.155,
+    "z": 4.547
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "throttle": 26.0,
+   "offset": -13.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PedalL.et",
+   "hinge": {
+    "x": -0.124,
+    "y": 2.195,
+    "z": 5.247
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "yaw": -5.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PedalR.et",
+   "hinge": {
+    "x": 0.122,
+    "y": 2.195,
+    "z": 5.247
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "yaw": 5.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_MainWheelL.et",
+   "hinge": {
+    "x": -1.11,
+    "y": 0.364,
+    "z": -0.786
+   },
+   "axis": {
+    "x": -0.5304,
+    "y": -0.8477,
+    "z": 0.0
+   },
+   "parent": 8,
+   "retract": -58.0,
+   "spin": 0.32,
+   "gear": true
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_MainWheelR.et",
+   "hinge": {
+    "x": 1.11,
+    "y": 0.364,
+    "z": -0.786
+   },
+   "axis": {
+    "x": 0.5304,
+    "y": -0.8477,
+    "z": 0.0
+   },
+   "parent": 9,
+   "retract": 58.0,
+   "spin": 0.32,
+   "gear": true
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_NoseWheel.et",
+   "hinge": {
+    "x": 0.0,
+    "y": 0.261,
+    "z": 3.255
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "parent": 7,
+   "spin": 0.217,
+   "gear": true
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_MainDoorR.et",
+   "hinge": {
+    "x": 0.644,
+    "y": 1.621,
+    "z": -0.467
+   },
+   "axis": {
+    "x": 0.083,
+    "y": 0.0,
+    "z": 0.9966
+   },
+   "door": 65.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_Fan.et",
+   "hinge": {
+    "x": 0.0,
+    "y": 1.811,
+    "z": 0.13
+   },
+   "axis": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "turns": 150.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_Turbine.et",
+   "hinge": {
+    "x": 0.0,
+    "y": 1.931,
+    "z": -3.47
+   },
+   "axis": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "turns": -130.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalFlap.et",
+   "hinge": {
+    "x": 0.0,
+    "y": 2.486,
+    "z": -5.205
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 0.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalFlap.et",
+   "hinge": {
+    "x": -0.2775,
+    "y": 2.4116,
+    "z": -5.205
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 30.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalFlap.et",
+   "hinge": {
+    "x": -0.4806,
+    "y": 2.2085,
+    "z": -5.205
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 60.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalFlap.et",
+   "hinge": {
+    "x": -0.555,
+    "y": 1.931,
+    "z": -5.205
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 90.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalFlap.et",
+   "hinge": {
+    "x": -0.4806,
+    "y": 1.6535,
+    "z": -5.205
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 120.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalFlap.et",
+   "hinge": {
+    "x": -0.2775,
+    "y": 1.4504,
+    "z": -5.205
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 150.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalFlap.et",
+   "hinge": {
+    "x": -0.0,
+    "y": 1.376,
+    "z": -5.205
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 180.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalFlap.et",
+   "hinge": {
+    "x": 0.2775,
+    "y": 1.4504,
+    "z": -5.205
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 210.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalFlap.et",
+   "hinge": {
+    "x": 0.4806,
+    "y": 1.6535,
+    "z": -5.205
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 240.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalFlap.et",
+   "hinge": {
+    "x": 0.555,
+    "y": 1.931,
+    "z": -5.205
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 270.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalFlap.et",
+   "hinge": {
+    "x": 0.4806,
+    "y": 2.2085,
+    "z": -5.205
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 300.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalFlap.et",
+   "hinge": {
+    "x": 0.2775,
+    "y": 2.4116,
+    "z": -5.205
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 330.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalSeal.et",
+   "hinge": {
+    "x": 0.0911,
+    "y": 2.271,
+    "z": -5.141
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": -15.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalSeal.et",
+   "hinge": {
+    "x": -0.0911,
+    "y": 2.271,
+    "z": -5.141
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 15.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalSeal.et",
+   "hinge": {
+    "x": -0.2489,
+    "y": 2.1799,
+    "z": -5.141
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 45.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalSeal.et",
+   "hinge": {
+    "x": -0.34,
+    "y": 2.0221,
+    "z": -5.141
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 75.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalSeal.et",
+   "hinge": {
+    "x": -0.34,
+    "y": 1.8399,
+    "z": -5.141
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 105.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalSeal.et",
+   "hinge": {
+    "x": -0.2489,
+    "y": 1.6821,
+    "z": -5.141
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 135.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalSeal.et",
+   "hinge": {
+    "x": -0.0911,
+    "y": 1.591,
+    "z": -5.141
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 165.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalSeal.et",
+   "hinge": {
+    "x": 0.0911,
+    "y": 1.591,
+    "z": -5.141
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 195.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalSeal.et",
+   "hinge": {
+    "x": 0.2489,
+    "y": 1.6821,
+    "z": -5.141
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 225.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalSeal.et",
+   "hinge": {
+    "x": 0.34,
+    "y": 1.8399,
+    "z": -5.141
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 255.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalSeal.et",
+   "hinge": {
+    "x": 0.34,
+    "y": 2.0221,
+    "z": -5.141
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 285.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_PetalSeal.et",
+   "hinge": {
+    "x": 0.2489,
+    "y": 2.1799,
+    "z": -5.141
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "offset": -6.0,
+   "nozzle": 10.0,
+   "around": 315.0
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_Gear.et",
+   "hinge": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "gear": true
+  },
+  {
+   "model": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_Canopy.et",
+   "hinge": {
+    "x": 0.0,
+    "y": 2.6911,
+    "z": 3.192
+   },
+   "axis": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "canopy": -35.0
+  }
+ ],
+ "cockpit": {
+  "screens": "Prefabs/Vehicles/Planes/F16C/ISA_FC_F16C_Screens.et",
+  "layout": "UI/layouts/ISA_FC_Cockpit.layout",
+  "eye": {
+   "x": 0.0,
+   "y": 2.893,
+   "z": 4.362
+  },
+  "hudHalf": 0.07,
+  "hudBottom": 2.71,
+  "hudTop": 2.9,
+  "hudZ": 4.87,
+  "hudBottomZ": 4.965,
+  "hudTopZ": 4.79,
+  "hudScale": 1.0,
+  "switches": [
+   {
+    "id": "RF",
+    "name": "RF",
+    "position": {
+     "x": -0.2443,
+     "y": 2.5603,
+     "z": 4.9952
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.012,
+    "kind": 0,
+    "positions": 3,
+    "start": 2,
+    "places": "SILENT|QUIET|NORM",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_RF.et",
+    "pivot": {
+     "x": -0.24346,
+     "y": 2.55912,
+     "z": 5.0029
+    },
+    "axis": {
+     "x": -1.0,
+     "y": 0.00117,
+     "z": -0.00047
+    },
+    "turns": [
+     40.0,
+     -0.0,
+     -40.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "LASER",
+    "name": "LASER ARM",
+    "position": {
+     "x": -0.2615,
+     "y": 2.5163,
+     "z": 4.9876
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.012,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ARM",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_LASER.et",
+    "pivot": {
+     "x": -0.26163,
+     "y": 2.52047,
+     "z": 4.99581
+    },
+    "axis": {
+     "x": -1.0,
+     "y": 0.00117,
+     "z": -0.00047
+    },
+    "turns": [
+     -0.0,
+     -60.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "ECM",
+    "name": "ECM",
+    "position": {
+     "x": -0.2427,
+     "y": 2.5297,
+     "z": 4.9956
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ECM.et",
+    "pivot": {
+     "x": -0.24269,
+     "y": 2.5297,
+     "z": 4.99563
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.17365,
+     "z": -0.98481
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.005
+    ]
+   },
+   {
+    "id": "ALT_REL",
+    "name": "ALT REL",
+    "position": {
+     "x": -0.2448,
+     "y": 2.5021,
+     "z": 4.9869
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ALT_REL.et",
+    "pivot": {
+     "x": -0.24479,
+     "y": 2.50211,
+     "z": 4.98688
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.17365,
+     "z": -0.98481
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.005
+    ]
+   },
+   {
+    "id": "MASTER_ARM",
+    "name": "MASTER ARM",
+    "position": {
+     "x": -0.2549,
+     "y": 2.4726,
+     "z": 4.9779
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.012,
+    "kind": 0,
+    "positions": 3,
+    "start": 1,
+    "places": "SIMULATE|OFF|MASTER ARM",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MASTER_ARM.et",
+    "pivot": {
+     "x": -0.2548,
+     "y": 2.47044,
+     "z": 4.98763
+    },
+    "axis": {
+     "x": -1.0,
+     "y": 0.00079,
+     "z": -0.00032
+    },
+    "turns": [
+     45.0,
+     -0.0,
+     -45.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "ADV_MODE",
+    "name": "ADV MODE",
+    "position": {
+     "x": -0.2601,
+     "y": 2.442,
+     "z": 4.9839
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ADV_MODE.et",
+    "pivot": {
+     "x": -0.26011,
+     "y": 2.44196,
+     "z": 4.9839
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.17365,
+     "z": -0.98481
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.0035
+    ]
+   },
+   {
+    "id": "ROLL_AP",
+    "name": "ROLL",
+    "position": {
+     "x": -0.2533,
+     "y": 2.415,
+     "z": 4.9695
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.012,
+    "kind": 0,
+    "positions": 3,
+    "start": 1,
+    "places": "STRG SEL|ATT HOLD|HDG SEL",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ROLL_AP.et",
+    "pivot": {
+     "x": -0.25342,
+     "y": 2.41331,
+     "z": 4.97738
+    },
+    "axis": {
+     "x": -1.0,
+     "y": 0.00117,
+     "z": -0.00047
+    },
+    "turns": [
+     45.0,
+     -0.0,
+     -45.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "PITCH_AP",
+    "name": "PITCH",
+    "position": {
+     "x": -0.2823,
+     "y": 2.415,
+     "z": 4.9695
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.012,
+    "kind": 0,
+    "positions": 3,
+    "start": 1,
+    "places": "ATT HOLD|A/P OFF|ALT HOLD",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_PITCH_AP.et",
+    "pivot": {
+     "x": -0.28207,
+     "y": 2.41331,
+     "z": 4.97738
+    },
+    "axis": {
+     "x": -1.0,
+     "y": 0.00117,
+     "z": -0.00047
+    },
+    "turns": [
+     45.0,
+     -0.0,
+     -45.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "DED_BRT",
+    "name": "SAI CAGE",
+    "position": {
+     "x": 0.1678,
+     "y": 2.591,
+     "z": 5.0295
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.012,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "1/4|2/4|3/4|4/4",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_DED_BRT.et",
+    "pivot": {
+     "x": 0.16781,
+     "y": 2.59102,
+     "z": 5.02947
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "turns": [
+     -45.0,
+     -15.0,
+     15.0,
+     45.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "CAUTION",
+    "name": "MASTER CAUTION",
+    "position": {
+     "x": -0.1984,
+     "y": 2.6896,
+     "z": 4.9189
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.02,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_CAUTION.et",
+    "pivot": {
+     "x": -0.19836,
+     "y": 2.68959,
+     "z": 4.91892
+    },
+    "axis": {
+     "x": -0.0,
+     "y": -0.5735,
+     "z": 0.8192
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     0.002
+    ]
+   },
+   {
+    "id": "F_ACK",
+    "name": "F-ACK",
+    "position": {
+     "x": -0.2518,
+     "y": 2.6263,
+     "z": 4.9012
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.016,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_F_ACK.et",
+    "pivot": {
+     "x": -0.2518,
+     "y": 2.62628,
+     "z": 4.90116
+    },
+    "axis": {
+     "x": -0.0,
+     "y": -0.5735,
+     "z": 0.8192
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     0.002
+    ]
+   },
+   {
+    "id": "IFF_IDENT",
+    "name": "IFF IDENT",
+    "position": {
+     "x": -0.265,
+     "y": 2.5884,
+     "z": 4.8908
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.016,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_IFF_IDENT.et",
+    "pivot": {
+     "x": -0.26499,
+     "y": 2.5884,
+     "z": 4.89081
+    },
+    "axis": {
+     "x": -0.0,
+     "y": -0.5735,
+     "z": 0.8192
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     0.002
+    ]
+   },
+   {
+    "id": "RWR_MODE",
+    "name": "HANDOFF",
+    "position": {
+     "x": -0.1941,
+     "y": 2.6242,
+     "z": 5.0447
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "RWR_LAUNCH",
+    "name": "MISSILE LAUNCH",
+    "position": {
+     "x": -0.2091,
+     "y": 2.6101,
+     "z": 5.041
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "RWR_PRI",
+    "name": "PRIORITY MODE",
+    "position": {
+     "x": -0.1941,
+     "y": 2.6101,
+     "z": 5.041
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "RWR_UNK",
+    "name": "UNKNOWN",
+    "position": {
+     "x": -0.2242,
+     "y": 2.5964,
+     "z": 5.0373
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "RWR_TEST",
+    "name": "SYS TEST",
+    "position": {
+     "x": -0.2091,
+     "y": 2.5963,
+     "z": 5.0373
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "RWR_T",
+    "name": "TGT SEP",
+    "position": {
+     "x": -0.1941,
+     "y": 2.5962,
+     "z": 5.0372
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "ICP_COM1",
+    "name": "COM1",
+    "position": {
+     "x": -0.0528,
+     "y": 2.731,
+     "z": 4.8082
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.009099999999999999,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ICP_COM1.et",
+    "pivot": {
+     "x": -0.05277,
+     "y": 2.73098,
+     "z": 4.80819
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.005
+    ]
+   },
+   {
+    "id": "ICP_COM2",
+    "name": "COM2",
+    "position": {
+     "x": -0.0321,
+     "y": 2.7309,
+     "z": 4.8082
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.009099999999999999,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ICP_COM2.et",
+    "pivot": {
+     "x": -0.03206,
+     "y": 2.7309,
+     "z": 4.80819
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.005
+    ]
+   },
+   {
+    "id": "ICP_IFF",
+    "name": "IFF",
+    "position": {
+     "x": -0.0114,
+     "y": 2.7304,
+     "z": 4.8082
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.009099999999999999,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ICP_IFF.et",
+    "pivot": {
+     "x": -0.01144,
+     "y": 2.73043,
+     "z": 4.80819
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.005
+    ]
+   },
+   {
+    "id": "ICP_LIST",
+    "name": "LIST",
+    "position": {
+     "x": 0.0091,
+     "y": 2.7306,
+     "z": 4.8082
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.009099999999999999,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ICP_LIST.et",
+    "pivot": {
+     "x": 0.00906,
+     "y": 2.73061,
+     "z": 4.80819
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.005
+    ]
+   },
+   {
+    "id": "ICP_A-A",
+    "name": "A-A",
+    "position": {
+     "x": 0.0297,
+     "y": 2.731,
+     "z": 4.8082
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.009099999999999999,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ICP_A_A.et",
+    "pivot": {
+     "x": 0.02967,
+     "y": 2.73105,
+     "z": 4.80819
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.005
+    ]
+   },
+   {
+    "id": "ICP_A-G",
+    "name": "A-G",
+    "position": {
+     "x": 0.0503,
+     "y": 2.7308,
+     "z": 4.8082
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.009099999999999999,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ICP_A_G.et",
+    "pivot": {
+     "x": 0.05028,
+     "y": 2.73079,
+     "z": 4.80819
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.005
+    ]
+   },
+   {
+    "id": "ICP_1",
+    "name": "T-ILS 1",
+    "position": {
+     "x": -0.0467,
+     "y": 2.7095,
+     "z": 4.8118
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.008749999999999999,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ICP_1.et",
+    "pivot": {
+     "x": -0.04666,
+     "y": 2.70951,
+     "z": 4.81176
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.0015
+    ]
+   },
+   {
+    "id": "ICP_2",
+    "name": "ALOW 2",
+    "position": {
+     "x": -0.0275,
+     "y": 2.7095,
+     "z": 4.8118
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.008749999999999999,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ICP_2.et",
+    "pivot": {
+     "x": -0.02748,
+     "y": 2.70951,
+     "z": 4.81176
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.0015
+    ]
+   },
+   {
+    "id": "ICP_3",
+    "name": "3",
+    "position": {
+     "x": -0.0059,
+     "y": 2.7095,
+     "z": 4.8118
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.008749999999999999,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ICP_3.et",
+    "pivot": {
+     "x": -0.00588,
+     "y": 2.70951,
+     "z": 4.81176
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.0015
+    ]
+   },
+   {
+    "id": "ICP_RCL",
+    "name": "RCL",
+    "position": {
+     "x": 0.0159,
+     "y": 2.7101,
+     "z": 4.8115
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.008749999999999999,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ICP_RCL.et",
+    "pivot": {
+     "x": 0.01588,
+     "y": 2.71013,
+     "z": 4.81151
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.0015
+    ]
+   },
+   {
+    "id": "ICP_4",
+    "name": "STPT 4",
+    "position": {
+     "x": -0.0467,
+     "y": 2.6879,
+     "z": 4.8118
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.008749999999999999,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ICP_4.et",
+    "pivot": {
+     "x": -0.04666,
+     "y": 2.68789,
+     "z": 4.81176
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.0015
+    ]
+   },
+   {
+    "id": "ICP_5",
+    "name": "CRUS 5",
+    "position": {
+     "x": -0.0275,
+     "y": 2.6879,
+     "z": 4.8118
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.008749999999999999,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ICP_5.et",
+    "pivot": {
+     "x": -0.02748,
+     "y": 2.68789,
+     "z": 4.81176
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.0015
+    ]
+   },
+   {
+    "id": "ICP_6",
+    "name": "TIME 6",
+    "position": {
+     "x": -0.0059,
+     "y": 2.6879,
+     "z": 4.8118
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.008749999999999999,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ICP_6.et",
+    "pivot": {
+     "x": -0.00588,
+     "y": 2.68789,
+     "z": 4.81176
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.0015
+    ]
+   },
+   {
+    "id": "ICP_ENTR",
+    "name": "ENTR",
+    "position": {
+     "x": 0.0159,
+     "y": 2.6885,
+     "z": 4.8096
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.008749999999999999,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ICP_ENTR.et",
+    "pivot": {
+     "x": 0.01588,
+     "y": 2.68851,
+     "z": 4.80956
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.0015
+    ]
+   },
+   {
+    "id": "ICP_7",
+    "name": "MARK 7",
+    "position": {
+     "x": -0.0467,
+     "y": 2.6681,
+     "z": 4.8118
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.008749999999999999,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ICP_7.et",
+    "pivot": {
+     "x": -0.04666,
+     "y": 2.66809,
+     "z": 4.81176
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.0015
+    ]
+   },
+   {
+    "id": "ICP_8",
+    "name": "FIX 8",
+    "position": {
+     "x": -0.0275,
+     "y": 2.6681,
+     "z": 4.8118
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.008749999999999999,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ICP_8.et",
+    "pivot": {
+     "x": -0.02748,
+     "y": 2.66809,
+     "z": 4.81176
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.0015
+    ]
+   },
+   {
+    "id": "ICP_9",
+    "name": "A-CAL 9",
+    "position": {
+     "x": -0.0059,
+     "y": 2.6681,
+     "z": 4.8118
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.008749999999999999,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ICP_9.et",
+    "pivot": {
+     "x": -0.00588,
+     "y": 2.66809,
+     "z": 4.81176
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.0015
+    ]
+   },
+   {
+    "id": "ICP_0",
+    "name": "M-SEL 0",
+    "position": {
+     "x": 0.0127,
+     "y": 2.6681,
+     "z": 4.8118
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.008749999999999999,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ICP_0.et",
+    "pivot": {
+     "x": 0.01275,
+     "y": 2.66809,
+     "z": 4.81176
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.0015
+    ]
+   },
+   {
+    "id": "ICP_WX",
+    "name": "WX",
+    "position": {
+     "x": 0.0472,
+     "y": 2.7059,
+     "z": 4.8109
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.007699999999999999,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ICP_WX.et",
+    "pivot": {
+     "x": 0.04723,
+     "y": 2.70594,
+     "z": 4.81093
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.0015
+    ]
+   },
+   {
+    "id": "ICP_INC",
+    "name": "INCREMENT",
+    "position": {
+     "x": -0.0478,
+     "y": 2.6503,
+     "z": 4.8111
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.00665,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ICP_INC.et",
+    "pivot": {
+     "x": -0.04776,
+     "y": 2.65027,
+     "z": 4.81108
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.0015
+    ]
+   },
+   {
+    "id": "ICP_DEC",
+    "name": "DECREMENT",
+    "position": {
+     "x": -0.0478,
+     "y": 2.6402,
+     "z": 4.8111
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.00665,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ICP_DEC.et",
+    "pivot": {
+     "x": -0.04776,
+     "y": 2.64018,
+     "z": 4.81109
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.0015
+    ]
+   },
+   {
+    "id": "DCS_RTN",
+    "name": "RTN",
+    "position": {
+     "x": -0.0297,
+     "y": 2.6452,
+     "z": 4.8117
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0052499999999999995,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "DCS_SEQ",
+    "name": "SEQ",
+    "position": {
+     "x": -0.0041,
+     "y": 2.6451,
+     "z": 4.8117
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0052499999999999995,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "DCS_UP",
+    "name": "DCS UP",
+    "position": {
+     "x": -0.0169,
+     "y": 2.6451,
+     "z": 4.801
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0052499999999999995,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "DCS_DN",
+    "name": "DCS DOWN",
+    "position": {
+     "x": -0.0169,
+     "y": 2.6373,
+     "z": 4.8117
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0052499999999999995,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "DRIFT",
+    "name": "DRIFT C/O  WARN RESET",
+    "position": {
+     "x": 0.013,
+     "y": 2.6456,
+     "z": 4.8012
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.3387,
+     "z": -0.9409
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.9409,
+     "z": 0.3387
+    },
+    "radius": 0.006999999999999999,
+    "kind": 0,
+    "positions": 3,
+    "start": 1,
+    "places": "WARN RESET|NORM|DRIFT C/O",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_DRIFT.et",
+    "pivot": {
+     "x": 0.013,
+     "y": 2.64563,
+     "z": 4.81313
+    },
+    "axis": {
+     "x": -1.0,
+     "y": 0.0,
+     "z": -0.0
+    },
+    "turns": [
+     40.0,
+     -0.0,
+     -40.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "WHEEL_SYM",
+    "name": "SYM",
+    "position": {
+     "x": -0.0703,
+     "y": 2.708,
+     "z": 4.8185
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0112,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_WHEEL_SYM.et",
+    "pivot": {
+     "x": -0.07323,
+     "y": 2.70802,
+     "z": 4.81846
+    },
+    "axis": {
+     "x": 1.0,
+     "y": 0.0,
+     "z": -0.0
+    },
+    "turns": [
+     -240.0,
+     -0.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "WHEEL_BRT",
+    "name": "BRT",
+    "position": {
+     "x": -0.0703,
+     "y": 2.6611,
+     "z": 4.8185
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0112,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_WHEEL_BRT.et",
+    "pivot": {
+     "x": -0.07323,
+     "y": 2.661,
+     "z": 4.8185
+    },
+    "axis": {
+     "x": 1.0,
+     "y": 0.0,
+     "z": -0.0
+    },
+    "turns": [
+     -240.0,
+     -0.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "WHEEL_RET",
+    "name": "RET DEPR",
+    "position": {
+     "x": 0.0684,
+     "y": 2.708,
+     "z": 4.8184
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0112,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_WHEEL_RET.et",
+    "pivot": {
+     "x": -0.07323,
+     "y": 2.70802,
+     "z": 4.81846
+    },
+    "axis": {
+     "x": 1.0,
+     "y": 0.0,
+     "z": -0.0
+    },
+    "turns": [
+     -240.0,
+     -0.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "WHEEL_CONT",
+    "name": "CONT",
+    "position": {
+     "x": 0.0684,
+     "y": 2.6611,
+     "z": 4.8184
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0112,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_WHEEL_CONT.et",
+    "pivot": {
+     "x": -0.07323,
+     "y": 2.661,
+     "z": 4.8185
+    },
+    "axis": {
+     "x": 1.0,
+     "y": 0.0,
+     "z": -0.0
+    },
+    "turns": [
+     -240.0,
+     -0.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "MFDL_1",
+    "name": "OSB 1",
+    "position": {
+     "x": -0.1904,
+     "y": 2.5794,
+     "z": 5.0207
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_1.et",
+    "pivot": {
+     "x": -0.19036,
+     "y": 2.57941,
+     "z": 5.02071
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_15",
+    "name": "OSB 15",
+    "position": {
+     "x": -0.1903,
+     "y": 2.455,
+     "z": 4.9901
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_15.et",
+    "pivot": {
+     "x": -0.19027,
+     "y": 2.45496,
+     "z": 4.99014
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_16",
+    "name": "OSB 16",
+    "position": {
+     "x": -0.2208,
+     "y": 2.4874,
+     "z": 4.9981
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_16.et",
+    "pivot": {
+     "x": -0.22076,
+     "y": 2.48737,
+     "z": 4.9981
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_10",
+    "name": "OSB 10",
+    "position": {
+     "x": -0.0918,
+     "y": 2.4874,
+     "z": 4.9981
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_10.et",
+    "pivot": {
+     "x": -0.09178,
+     "y": 2.48737,
+     "z": 4.9981
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_2",
+    "name": "OSB 2",
+    "position": {
+     "x": -0.1733,
+     "y": 2.5794,
+     "z": 5.0207
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_2.et",
+    "pivot": {
+     "x": -0.17334,
+     "y": 2.57941,
+     "z": 5.02071
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_14",
+    "name": "OSB 14",
+    "position": {
+     "x": -0.1733,
+     "y": 2.455,
+     "z": 4.9901
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_14.et",
+    "pivot": {
+     "x": -0.17334,
+     "y": 2.45496,
+     "z": 4.99014
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_17",
+    "name": "OSB 17",
+    "position": {
+     "x": -0.2208,
+     "y": 2.5026,
+     "z": 5.0018
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_17.et",
+    "pivot": {
+     "x": -0.22076,
+     "y": 2.50257,
+     "z": 5.00183
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_9",
+    "name": "OSB 9",
+    "position": {
+     "x": -0.0918,
+     "y": 2.5026,
+     "z": 5.0018
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_9.et",
+    "pivot": {
+     "x": -0.09178,
+     "y": 2.50257,
+     "z": 5.00183
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_3",
+    "name": "OSB 3",
+    "position": {
+     "x": -0.1563,
+     "y": 2.5794,
+     "z": 5.0207
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_3.et",
+    "pivot": {
+     "x": -0.15632,
+     "y": 2.57941,
+     "z": 5.02071
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_13",
+    "name": "OSB 13",
+    "position": {
+     "x": -0.1563,
+     "y": 2.455,
+     "z": 4.9901
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_13.et",
+    "pivot": {
+     "x": -0.15632,
+     "y": 2.45496,
+     "z": 4.99014
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_18",
+    "name": "OSB 18",
+    "position": {
+     "x": -0.2208,
+     "y": 2.517,
+     "z": 5.0054
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_18.et",
+    "pivot": {
+     "x": -0.22076,
+     "y": 2.51698,
+     "z": 5.00537
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_8",
+    "name": "OSB 8",
+    "position": {
+     "x": -0.0918,
+     "y": 2.517,
+     "z": 5.0054
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_8.et",
+    "pivot": {
+     "x": -0.09178,
+     "y": 2.51698,
+     "z": 5.00537
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_4",
+    "name": "OSB 4",
+    "position": {
+     "x": -0.1392,
+     "y": 2.5794,
+     "z": 5.0207
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_4.et",
+    "pivot": {
+     "x": -0.13921,
+     "y": 2.57941,
+     "z": 5.02071
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_12",
+    "name": "OSB 12",
+    "position": {
+     "x": -0.1392,
+     "y": 2.455,
+     "z": 4.9901
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_12.et",
+    "pivot": {
+     "x": -0.13921,
+     "y": 2.45496,
+     "z": 4.99014
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_19",
+    "name": "OSB 19",
+    "position": {
+     "x": -0.2208,
+     "y": 2.5324,
+     "z": 5.0092
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_19.et",
+    "pivot": {
+     "x": -0.22076,
+     "y": 2.53244,
+     "z": 5.00917
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_7",
+    "name": "OSB 7",
+    "position": {
+     "x": -0.0918,
+     "y": 2.5324,
+     "z": 5.0092
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_7.et",
+    "pivot": {
+     "x": -0.09178,
+     "y": 2.53244,
+     "z": 5.00917
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_5",
+    "name": "OSB 5",
+    "position": {
+     "x": -0.1226,
+     "y": 2.5794,
+     "z": 5.0207
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_5.et",
+    "pivot": {
+     "x": -0.12264,
+     "y": 2.57941,
+     "z": 5.02071
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_11",
+    "name": "OSB 11",
+    "position": {
+     "x": -0.1226,
+     "y": 2.455,
+     "z": 4.9901
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_11.et",
+    "pivot": {
+     "x": -0.12264,
+     "y": 2.45496,
+     "z": 4.99014
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_20",
+    "name": "OSB 20",
+    "position": {
+     "x": -0.2208,
+     "y": 2.5475,
+     "z": 5.0129
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_20.et",
+    "pivot": {
+     "x": -0.22076,
+     "y": 2.54749,
+     "z": 5.01287
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_6",
+    "name": "OSB 6",
+    "position": {
+     "x": -0.0918,
+     "y": 2.5475,
+     "z": 5.0129
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_6.et",
+    "pivot": {
+     "x": -0.09178,
+     "y": 2.54749,
+     "z": 5.01287
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_GAIN",
+    "name": "GAIN",
+    "position": {
+     "x": -0.2209,
+     "y": 2.5643,
+     "z": 5.017
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_GAIN.et",
+    "pivot": {
+     "x": -0.22085,
+     "y": 2.5643,
+     "z": 5.017
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_SYM",
+    "name": "SYM",
+    "position": {
+     "x": -0.0919,
+     "y": 2.5643,
+     "z": 5.017
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_SYM.et",
+    "pivot": {
+     "x": -0.09187,
+     "y": 2.5643,
+     "z": 5.017
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_BRT",
+    "name": "BRT",
+    "position": {
+     "x": -0.2209,
+     "y": 2.4702,
+     "z": 4.9939
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_BRT.et",
+    "pivot": {
+     "x": -0.22085,
+     "y": 2.47022,
+     "z": 4.99389
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDL_CON",
+    "name": "CON",
+    "position": {
+     "x": -0.0919,
+     "y": 2.4702,
+     "z": 4.9939
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDL_CON.et",
+    "pivot": {
+     "x": -0.09187,
+     "y": 2.47022,
+     "z": 4.99389
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_1",
+    "name": "OSB 1",
+    "position": {
+     "x": 0.1236,
+     "y": 2.5794,
+     "z": 5.0207
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_1.et",
+    "pivot": {
+     "x": 0.12364,
+     "y": 2.57941,
+     "z": 5.02071
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_15",
+    "name": "OSB 15",
+    "position": {
+     "x": 0.1237,
+     "y": 2.455,
+     "z": 4.9901
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_15.et",
+    "pivot": {
+     "x": 0.12373,
+     "y": 2.45496,
+     "z": 4.99014
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_16",
+    "name": "OSB 16",
+    "position": {
+     "x": 0.0932,
+     "y": 2.4874,
+     "z": 4.9981
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_16.et",
+    "pivot": {
+     "x": 0.09324,
+     "y": 2.48737,
+     "z": 4.9981
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_10",
+    "name": "OSB 10",
+    "position": {
+     "x": 0.2222,
+     "y": 2.4874,
+     "z": 4.9981
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_10.et",
+    "pivot": {
+     "x": 0.22222,
+     "y": 2.48737,
+     "z": 4.9981
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_2",
+    "name": "OSB 2",
+    "position": {
+     "x": 0.1407,
+     "y": 2.5794,
+     "z": 5.0207
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_2.et",
+    "pivot": {
+     "x": 0.14066,
+     "y": 2.57941,
+     "z": 5.02071
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_14",
+    "name": "OSB 14",
+    "position": {
+     "x": 0.1407,
+     "y": 2.455,
+     "z": 4.9901
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_14.et",
+    "pivot": {
+     "x": 0.14066,
+     "y": 2.45496,
+     "z": 4.99014
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_17",
+    "name": "OSB 17",
+    "position": {
+     "x": 0.0932,
+     "y": 2.5026,
+     "z": 5.0018
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_17.et",
+    "pivot": {
+     "x": 0.09324,
+     "y": 2.50257,
+     "z": 5.00183
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_9",
+    "name": "OSB 9",
+    "position": {
+     "x": 0.2222,
+     "y": 2.5026,
+     "z": 5.0018
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_9.et",
+    "pivot": {
+     "x": 0.22222,
+     "y": 2.50257,
+     "z": 5.00183
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_3",
+    "name": "OSB 3",
+    "position": {
+     "x": 0.1577,
+     "y": 2.5794,
+     "z": 5.0207
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_3.et",
+    "pivot": {
+     "x": 0.15768,
+     "y": 2.57941,
+     "z": 5.02071
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_13",
+    "name": "OSB 13",
+    "position": {
+     "x": 0.1577,
+     "y": 2.455,
+     "z": 4.9901
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_13.et",
+    "pivot": {
+     "x": 0.15768,
+     "y": 2.45496,
+     "z": 4.99014
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_18",
+    "name": "OSB 18",
+    "position": {
+     "x": 0.0932,
+     "y": 2.517,
+     "z": 5.0054
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_18.et",
+    "pivot": {
+     "x": 0.09324,
+     "y": 2.51698,
+     "z": 5.00537
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_8",
+    "name": "OSB 8",
+    "position": {
+     "x": 0.2222,
+     "y": 2.517,
+     "z": 5.0054
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_8.et",
+    "pivot": {
+     "x": 0.22222,
+     "y": 2.51698,
+     "z": 5.00537
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_4",
+    "name": "OSB 4",
+    "position": {
+     "x": 0.1748,
+     "y": 2.5794,
+     "z": 5.0207
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_4.et",
+    "pivot": {
+     "x": 0.17479,
+     "y": 2.57941,
+     "z": 5.02071
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_12",
+    "name": "OSB 12",
+    "position": {
+     "x": 0.1748,
+     "y": 2.455,
+     "z": 4.9901
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_12.et",
+    "pivot": {
+     "x": 0.17479,
+     "y": 2.45496,
+     "z": 4.99014
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_19",
+    "name": "OSB 19",
+    "position": {
+     "x": 0.0932,
+     "y": 2.5324,
+     "z": 5.0092
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_19.et",
+    "pivot": {
+     "x": 0.09324,
+     "y": 2.53244,
+     "z": 5.00917
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_7",
+    "name": "OSB 7",
+    "position": {
+     "x": 0.2222,
+     "y": 2.5324,
+     "z": 5.0092
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_7.et",
+    "pivot": {
+     "x": 0.22222,
+     "y": 2.53244,
+     "z": 5.00917
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_5",
+    "name": "OSB 5",
+    "position": {
+     "x": 0.1914,
+     "y": 2.5794,
+     "z": 5.0207
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_5.et",
+    "pivot": {
+     "x": 0.19136,
+     "y": 2.57941,
+     "z": 5.02071
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_11",
+    "name": "OSB 11",
+    "position": {
+     "x": 0.1914,
+     "y": 2.455,
+     "z": 4.9901
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_11.et",
+    "pivot": {
+     "x": 0.19136,
+     "y": 2.45496,
+     "z": 4.99014
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_20",
+    "name": "OSB 20",
+    "position": {
+     "x": 0.0932,
+     "y": 2.5475,
+     "z": 5.0129
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_20.et",
+    "pivot": {
+     "x": 0.09324,
+     "y": 2.54749,
+     "z": 5.01287
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_6",
+    "name": "OSB 6",
+    "position": {
+     "x": 0.2222,
+     "y": 2.5475,
+     "z": 5.0129
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.0105,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_6.et",
+    "pivot": {
+     "x": 0.22222,
+     "y": 2.54749,
+     "z": 5.01287
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_GAIN",
+    "name": "GAIN",
+    "position": {
+     "x": 0.0931,
+     "y": 2.5643,
+     "z": 5.017
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_GAIN.et",
+    "pivot": {
+     "x": 0.09315,
+     "y": 2.5643,
+     "z": 5.017
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_SYM",
+    "name": "SYM",
+    "position": {
+     "x": 0.2221,
+     "y": 2.5643,
+     "z": 5.017
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_SYM.et",
+    "pivot": {
+     "x": 0.22213,
+     "y": 2.5643,
+     "z": 5.017
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_BRT",
+    "name": "BRT",
+    "position": {
+     "x": 0.0931,
+     "y": 2.4702,
+     "z": 4.9939
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_BRT.et",
+    "pivot": {
+     "x": 0.09315,
+     "y": 2.47022,
+     "z": 4.99389
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "MFDR_CON",
+    "name": "CON",
+    "position": {
+     "x": 0.2221,
+     "y": 2.4702,
+     "z": 4.9939
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFDR_CON.et",
+    "pivot": {
+     "x": 0.22213,
+     "y": 2.47022,
+     "z": 4.99389
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.23853,
+     "z": -0.97113
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.002
+    ]
+   },
+   {
+    "id": "EHSI_HDG",
+    "name": "HDG",
+    "position": {
+     "x": -0.0295,
+     "y": 2.3127,
+     "z": 4.8701
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.012,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_EHSI_HDG.et",
+    "pivot": {
+     "x": -0.02955,
+     "y": 2.30691,
+     "z": 4.87437
+    },
+    "axis": {
+     "x": 0.0,
+     "y": -0.79864,
+     "z": 0.60182
+    },
+    "turns": [
+     -0.0,
+     -120.0,
+     -240.0,
+     -360.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "EHSI_CRS",
+    "name": "CRS",
+    "position": {
+     "x": 0.0277,
+     "y": 2.3127,
+     "z": 4.8701
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.012,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_EHSI_CRS.et",
+    "pivot": {
+     "x": 0.02769,
+     "y": 2.30691,
+     "z": 4.87437
+    },
+    "axis": {
+     "x": 0.0,
+     "y": -0.79864,
+     "z": 0.60182
+    },
+    "turns": [
+     -0.0,
+     -120.0,
+     -240.0,
+     -360.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "FUEL_SEL",
+    "name": "FUEL QTY SEL",
+    "position": {
+     "x": 0.0627,
+     "y": 2.3358,
+     "z": 4.8949
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.012,
+    "kind": 1,
+    "positions": 6,
+    "start": 1,
+    "places": "TEST|NORM|RSVR|INT WING|EXT WING|EXT CTR",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_FUEL_SEL.et",
+    "pivot": {
+     "x": 0.06255,
+     "y": 2.32897,
+     "z": 4.90191
+    },
+    "axis": {
+     "x": 0.0,
+     "y": -0.79864,
+     "z": 0.60182
+    },
+    "turns": [
+     -0.0,
+     -45.0,
+     -90.0,
+     -135.0,
+     -180.0,
+     -225.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "EXT_TRANS",
+    "name": "EXT FUEL TRANS",
+    "position": {
+     "x": 0.0616,
+     "y": 2.3088,
+     "z": 4.849
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.012,
+    "kind": 1,
+    "positions": 2,
+    "start": 0,
+    "places": "NORM|WING FIRST",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_EXT_TRANS.et",
+    "pivot": {
+     "x": 0.06145,
+     "y": 2.30323,
+     "z": 4.85795
+    },
+    "axis": {
+     "x": -1.0,
+     "y": 0.0,
+     "z": -0.0
+    },
+    "turns": [
+     -50.0,
+     -0.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "EHSI_MODE",
+    "name": "EHSI MODE",
+    "position": {
+     "x": -0.0006,
+     "y": 2.3044,
+     "z": 4.871
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.5735,
+     "z": -0.8192
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.8192,
+     "z": 0.5735
+    },
+    "radius": 0.009,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_EHSI_MODE.et",
+    "pivot": {
+     "x": -0.00055,
+     "y": 2.30438,
+     "z": 4.87101
+    },
+    "axis": {
+     "x": -0.0,
+     "y": -0.5735,
+     "z": 0.8192
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     0.002
+    ]
+   },
+   {
+    "id": "GND_JETT",
+    "name": "GND-JETT",
+    "position": {
+     "x": -0.3888,
+     "y": 2.349,
+     "z": 4.8966
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.014,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ENABLE",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_GND_JETT.et",
+    "pivot": {
+     "x": -0.39187,
+     "y": 2.34089,
+     "z": 4.9046
+    },
+    "axis": {
+     "x": 0.97685,
+     "y": -0.17365,
+     "z": 0.12491
+    },
+    "turns": [
+     -25.0,
+     25.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "BRAKES",
+    "name": "BRAKES",
+    "position": {
+     "x": -0.3637,
+     "y": 2.3453,
+     "z": 4.9005
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.014,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "CHAN 1|CHAN 2",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_BRAKES.et",
+    "pivot": {
+     "x": -0.3668,
+     "y": 2.33721,
+     "z": 4.90848
+    },
+    "axis": {
+     "x": 0.97685,
+     "y": -0.17365,
+     "z": 0.12491
+    },
+    "turns": [
+     -25.0,
+     25.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "PARKING",
+    "name": "PARKING",
+    "position": {
+     "x": -0.339,
+     "y": 2.3378,
+     "z": 4.8991
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.014,
+    "kind": 0,
+    "positions": 3,
+    "start": 2,
+    "places": "ANTI-SKID OFF|ANTI-SKID|PARKING BRAKE",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_PARKING.et",
+    "pivot": {
+     "x": -0.34135,
+     "y": 2.32934,
+     "z": 4.9128
+    },
+    "axis": {
+     "x": -0.97685,
+     "y": 0.17365,
+     "z": -0.12491
+    },
+    "turns": [
+     -0.0,
+     -20.0,
+     -40.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "STORES_CFG",
+    "name": "STORES-CFG",
+    "position": {
+     "x": -0.4017,
+     "y": 2.3184,
+     "z": 4.8616
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.014,
+    "kind": 0,
+    "positions": 2,
+    "start": 1,
+    "places": "CAT III|CAT I",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_STORES_CFG.et",
+    "pivot": {
+     "x": -0.40474,
+     "y": 2.31032,
+     "z": 4.86959
+    },
+    "axis": {
+     "x": -0.97685,
+     "y": 0.17365,
+     "z": -0.12491
+    },
+    "turns": [
+     -30.0,
+     30.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "HORN",
+    "name": "HORN",
+    "position": {
+     "x": -0.3666,
+     "y": 2.306,
+     "z": 4.8722
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.014,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_HORN.et",
+    "pivot": {
+     "x": -0.36658,
+     "y": 2.30604,
+     "z": 4.87218
+    },
+    "axis": {
+     "x": 0.21149,
+     "y": 0.69636,
+     "z": -0.68582
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.0025
+    ]
+   },
+   {
+    "id": "LIGHTS",
+    "name": "LIGHTS",
+    "position": {
+     "x": -0.3288,
+     "y": 2.3058,
+     "z": 4.8709
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.014,
+    "kind": 0,
+    "positions": 3,
+    "start": 1,
+    "places": "TAXI|OFF|LANDING",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_LIGHTS.et",
+    "pivot": {
+     "x": -0.33411,
+     "y": 2.29714,
+     "z": 4.87934
+    },
+    "axis": {
+     "x": 0.97685,
+     "y": -0.17365,
+     "z": 0.12491
+    },
+    "turns": [
+     -25.0,
+     -0.0,
+     25.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "HOOK",
+    "name": "HOOK",
+    "position": {
+     "x": -0.2683,
+     "y": 2.3721,
+     "z": 4.9534
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.014,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "UP|DN",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_HOOK.et",
+    "pivot": {
+     "x": -0.27206,
+     "y": 2.36111,
+     "z": 4.96197
+    },
+    "axis": {
+     "x": 0.97685,
+     "y": -0.17365,
+     "z": 0.12491
+    },
+    "turns": [
+     -10.0,
+     -60.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "RWR",
+    "name": "RWR",
+    "position": {
+     "x": -0.3765,
+     "y": 2.2759,
+     "z": 4.8265
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.014,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_RWR.et",
+    "pivot": {
+     "x": -0.37886,
+     "y": 2.2697,
+     "z": 4.83266
+    },
+    "axis": {
+     "x": -0.97685,
+     "y": 0.17365,
+     "z": -0.12491
+    },
+    "turns": [
+     30.0,
+     -30.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "JMR",
+    "name": "JMR",
+    "position": {
+     "x": -0.3773,
+     "y": 2.2581,
+     "z": 4.8081
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.014,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_JMR.et",
+    "pivot": {
+     "x": -0.37968,
+     "y": 2.25187,
+     "z": 4.8143
+    },
+    "axis": {
+     "x": -0.97685,
+     "y": 0.17365,
+     "z": -0.12491
+    },
+    "turns": [
+     30.0,
+     -30.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "MWS",
+    "name": "MWS",
+    "position": {
+     "x": -0.3781,
+     "y": 2.2404,
+     "z": 4.7899
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.014,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MWS.et",
+    "pivot": {
+     "x": -0.38043,
+     "y": 2.23417,
+     "z": 4.7961
+    },
+    "axis": {
+     "x": -0.97685,
+     "y": 0.17365,
+     "z": -0.12491
+    },
+    "turns": [
+     30.0,
+     -30.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "O1",
+    "name": "O1",
+    "position": {
+     "x": -0.3565,
+     "y": 2.2641,
+     "z": 4.8206
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.014,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_O1.et",
+    "pivot": {
+     "x": -0.35888,
+     "y": 2.25787,
+     "z": 4.82681
+    },
+    "axis": {
+     "x": -0.97685,
+     "y": 0.17365,
+     "z": -0.12491
+    },
+    "turns": [
+     30.0,
+     -30.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "O2",
+    "name": "O2",
+    "position": {
+     "x": -0.3362,
+     "y": 2.2605,
+     "z": 4.8232
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.014,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_O2.et",
+    "pivot": {
+     "x": -0.33858,
+     "y": 2.25426,
+     "z": 4.8294
+    },
+    "axis": {
+     "x": -0.97685,
+     "y": 0.17365,
+     "z": -0.12491
+    },
+    "turns": [
+     30.0,
+     -30.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "CH",
+    "name": "CH",
+    "position": {
+     "x": -0.3159,
+     "y": 2.2569,
+     "z": 4.8258
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.014,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_CH.et",
+    "pivot": {
+     "x": -0.31822,
+     "y": 2.25063,
+     "z": 4.83199
+    },
+    "axis": {
+     "x": -0.97685,
+     "y": 0.17365,
+     "z": -0.12491
+    },
+    "turns": [
+     30.0,
+     -30.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "FL",
+    "name": "FL",
+    "position": {
+     "x": -0.2951,
+     "y": 2.2532,
+     "z": 4.8285
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.014,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_FL.et",
+    "pivot": {
+     "x": -0.29746,
+     "y": 2.24695,
+     "z": 4.83466
+    },
+    "axis": {
+     "x": -0.97685,
+     "y": 0.17365,
+     "z": -0.12491
+    },
+    "turns": [
+     30.0,
+     -30.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "JETT",
+    "name": "JETT",
+    "position": {
+     "x": -0.3551,
+     "y": 2.2385,
+     "z": 4.7909
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.014,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|JETT",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_JETT.et",
+    "pivot": {
+     "x": -0.3578,
+     "y": 2.23266,
+     "z": 4.79677
+    },
+    "axis": {
+     "x": -0.97685,
+     "y": 0.17365,
+     "z": -0.12491
+    },
+    "turns": [
+     30.0,
+     -30.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "PRGM",
+    "name": "PRGM",
+    "position": {
+     "x": -0.3358,
+     "y": 2.2478,
+     "z": 4.8263
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.014,
+    "kind": 1,
+    "positions": 5,
+    "start": 1,
+    "places": "BIT|1|2|3|4"
+   },
+   {
+    "id": "MODE",
+    "name": "MODE",
+    "position": {
+     "x": -0.2975,
+     "y": 2.2224,
+     "z": 4.8041
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.014,
+    "kind": 1,
+    "positions": 6,
+    "start": 0,
+    "places": "OFF|STBY|MAN|SEMI|AUTO|BYP",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MODE.et",
+    "pivot": {
+     "x": -0.29757,
+     "y": 2.2205,
+     "z": 4.80644
+    },
+    "axis": {
+     "x": -0.21149,
+     "y": -0.69636,
+     "z": 0.68582
+    },
+    "turns": [
+     120.0,
+     96.0,
+     72.0,
+     48.0,
+     24.0,
+     -0.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "SYMBOLOGY",
+    "name": "SYMBOLOGY",
+    "position": {
+     "x": -0.337,
+     "y": 2.2023,
+     "z": 4.7738
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.014,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "1/4|2/4|3/4|4/4",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_SYMBOLOGY.et",
+    "pivot": {
+     "x": -0.33789,
+     "y": 2.19813,
+     "z": 4.77789
+    },
+    "axis": {
+     "x": -0.21149,
+     "y": -0.69636,
+     "z": 0.68582
+    },
+    "turns": [
+     140.0,
+     50.0,
+     -40.0,
+     -130.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "3_AMP",
+    "name": "3-AMP",
+    "position": {
+     "x": -0.4251,
+     "y": 2.2352,
+     "z": 4.7831
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.014,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "1/4|2/4|3/4|4/4"
+   },
+   {
+    "id": "DIM",
+    "name": "DIM",
+    "position": {
+     "x": -0.444,
+     "y": 2.2386,
+     "z": 4.7807
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.014,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "1/4|2/4|3/4|4/4"
+   },
+   {
+    "id": "GEAR",
+    "name": "LANDING GEAR",
+    "position": {
+     "x": -0.2669,
+     "y": 2.3342,
+     "z": 4.8902
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.024,
+    "kind": 3,
+    "positions": 2,
+    "start": 1,
+    "places": "UP|DN",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_GEAR.et",
+    "pivot": {
+     "x": -0.27329,
+     "y": 2.31022,
+     "z": 4.91438
+    },
+    "axis": {
+     "x": 0.97685,
+     "y": -0.17365,
+     "z": 0.12491
+    },
+    "turns": [
+     45.0,
+     -45.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "JETTISON",
+    "name": "EMER STORES JETTISON",
+    "position": {
+     "x": -0.3521,
+     "y": 2.3659,
+     "z": 4.9385
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.017,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_JETTISON.et",
+    "pivot": {
+     "x": -0.35206,
+     "y": 2.36594,
+     "z": 4.93851
+    },
+    "axis": {
+     "x": -0.21149,
+     "y": -0.69636,
+     "z": 0.68582
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     0.01
+    ]
+   },
+   {
+    "id": "DN_LOCK",
+    "name": "DN LOCK REL",
+    "position": {
+     "x": -0.2957,
+     "y": 2.3025,
+     "z": 4.8914
+    },
+    "up": {
+     "x": 0.0,
+     "y": 0.9015,
+     "z": -0.4328
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.4328,
+     "z": 0.9015
+    },
+    "radius": 0.012,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "OVRD",
+    "name": "OVRD",
+    "position": {
+     "x": -0.4419,
+     "y": 2.197,
+     "z": 4.6951
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_OVRD.et",
+    "pivot": {
+     "x": -0.44368,
+     "y": 2.18872,
+     "z": 4.69626
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     20.0,
+     -20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "JFS",
+    "name": "JFS",
+    "position": {
+     "x": -0.4319,
+     "y": 2.1896,
+     "z": 4.6289
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 3,
+    "start": 1,
+    "places": "START 2|OFF|START 1",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_JFS.et",
+    "pivot": {
+     "x": -0.43375,
+     "y": 2.18132,
+     "z": 4.63007
+    },
+    "axis": {
+     "x": 0.98481,
+     "y": -0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     -20.0,
+     -0.0,
+     20.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "ENG_CONT",
+    "name": "ENG CONT",
+    "position": {
+     "x": -0.445,
+     "y": 2.1874,
+     "z": 4.58
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 4,
+    "positions": 2,
+    "start": 0,
+    "places": "PRI|SEC",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ENG_CONT.et",
+    "pivot": {
+     "x": -0.44772,
+     "y": 2.17524,
+     "z": 4.5803
+    },
+    "axis": {
+     "x": 0.98481,
+     "y": -0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     -0.0,
+     30.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "MAX_POWER",
+    "name": "MAX POWER",
+    "position": {
+     "x": -0.4461,
+     "y": 2.179,
+     "z": 4.4764
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MAX_POWER.et",
+    "pivot": {
+     "x": -0.44787,
+     "y": 2.17082,
+     "z": 4.47765
+    },
+    "axis": {
+     "x": 0.98481,
+     "y": -0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     -20.0,
+     20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "EPU",
+    "name": "EPU",
+    "position": {
+     "x": -0.5096,
+     "y": 2.1845,
+     "z": 4.3952
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 4,
+    "positions": 3,
+    "start": 1,
+    "places": "OFF|NORM|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_EPU.et",
+    "pivot": {
+     "x": -0.51166,
+     "y": 2.17472,
+     "z": 4.39532
+    },
+    "axis": {
+     "x": -0.98481,
+     "y": 0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     20.0,
+     -0.0,
+     -20.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "FLCS",
+    "name": "FLCS",
+    "position": {
+     "x": -0.4586,
+     "y": 2.1713,
+     "z": 4.0433
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_FLCS.et",
+    "pivot": {
+     "x": -0.46044,
+     "y": 2.16296,
+     "z": 4.04345
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     -0.0,
+     -20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "BATT",
+    "name": "BATT",
+    "position": {
+     "x": -0.3914,
+     "y": 2.1576,
+     "z": 4.4322
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": "",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_BATT.et",
+    "pivot": {
+     "x": -0.39326,
+     "y": 2.14928,
+     "z": 4.43235
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     -0.0,
+     -20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "MAIN_PWR",
+    "name": "MAIN PWR",
+    "position": {
+     "x": -0.4628,
+     "y": 2.1787,
+     "z": 4.4379
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 3,
+    "start": 0,
+    "places": "OFF|BATT|MAIN PWR",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MAIN_PWR.et",
+    "pivot": {
+     "x": -0.46462,
+     "y": 2.17049,
+     "z": 4.43914
+    },
+    "axis": {
+     "x": -0.98481,
+     "y": 0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     20.0,
+     -0.0,
+     -20.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "CAUTION2",
+    "name": "CAUTION",
+    "position": {
+     "x": -0.4575,
+     "y": 2.1682,
+     "z": 4.4022
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_CAUTION2.et",
+    "pivot": {
+     "x": -0.45747,
+     "y": 2.16819,
+     "z": 4.40216
+    },
+    "axis": {
+     "x": 0.17365,
+     "y": 0.98481,
+     "z": -0.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.0035
+    ]
+   },
+   {
+    "id": "MASTER",
+    "name": "MASTER",
+    "position": {
+     "x": -0.5124,
+     "y": 2.1821,
+     "z": 4.2378
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 4,
+    "positions": 2,
+    "start": 1,
+    "places": "OFF|MASTER",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MASTER.et",
+    "pivot": {
+     "x": -0.51264,
+     "y": 2.16825,
+     "z": 4.23777
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     40.0,
+     -0.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "TANK_INERT",
+    "name": "TANK INERT",
+    "position": {
+     "x": -0.5068,
+     "y": 2.1798,
+     "z": 4.2629
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_TANK_INERT.et",
+    "pivot": {
+     "x": -0.50867,
+     "y": 2.17146,
+     "z": 4.26307
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     20.0,
+     -20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "ENG_FEED",
+    "name": "ENG FEED",
+    "position": {
+     "x": -0.5044,
+     "y": 2.1771,
+     "z": 4.3013
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 1,
+    "places": "OFF|NORM|AFT|FWD",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ENG_FEED.et",
+    "pivot": {
+     "x": -0.50758,
+     "y": 2.17124,
+     "z": 4.29885
+    },
+    "axis": {
+     "x": 0.17365,
+     "y": 0.98481,
+     "z": -0.0
+    },
+    "turns": [
+     -45.0,
+     2.0,
+     49.0,
+     96.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "AIR_REFUEL",
+    "name": "AIR REFUEL",
+    "position": {
+     "x": -0.5126,
+     "y": 2.1808,
+     "z": 4.3328
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "CLOSE|OPEN",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_AIR_REFUEL.et",
+    "pivot": {
+     "x": -0.51445,
+     "y": 2.17248,
+     "z": 4.33295
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     20.0,
+     -20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "DIGITAL",
+    "name": "DIGITAL",
+    "position": {
+     "x": -0.5264,
+     "y": 2.1832,
+     "z": 4.1118
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|BACKUP",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_DIGITAL.et",
+    "pivot": {
+     "x": -0.52824,
+     "y": 2.17492,
+     "z": 4.16336
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "turns": [
+     -20.0,
+     20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "ALT_FLAPS",
+    "name": "ALT FLAPS",
+    "position": {
+     "x": -0.5264,
+     "y": 2.1832,
+     "z": 4.1624
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "NORM|EXTEND",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ALT_FLAPS.et",
+    "pivot": {
+     "x": -0.52824,
+     "y": 2.17492,
+     "z": 4.16236
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "turns": [
+     -20.0,
+     20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "MANUAL_TF",
+    "name": "MANUAL TF",
+    "position": {
+     "x": -0.4861,
+     "y": 2.1761,
+     "z": 4.1364
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MANUAL_TF.et",
+    "pivot": {
+     "x": -0.48795,
+     "y": 2.16781,
+     "z": 4.18801
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "turns": [
+     -20.0,
+     20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "LE_FLAPS",
+    "name": "LE FLAPS",
+    "position": {
+     "x": -0.4468,
+     "y": 2.1692,
+     "z": 4.1021
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "AUTO|LOCK",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_LE_FLAPS.et",
+    "pivot": {
+     "x": -0.44882,
+     "y": 2.15983,
+     "z": 4.10212
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     -20.0,
+     20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "FLCS_RESET",
+    "name": "FLCS RESET",
+    "position": {
+     "x": -0.4471,
+     "y": 2.1692,
+     "z": 4.1451
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|RESET",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_FLCS_RESET.et",
+    "pivot": {
+     "x": -0.44867,
+     "y": 2.1598,
+     "z": 4.14569
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     20.0,
+     -20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "BIT",
+    "name": "BIT",
+    "position": {
+     "x": -0.4467,
+     "y": 2.1692,
+     "z": 4.1854
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|BIT",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_BIT.et",
+    "pivot": {
+     "x": -0.44826,
+     "y": 2.15973,
+     "z": 4.1859
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     20.0,
+     -20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "FIRE",
+    "name": "FIRE",
+    "position": {
+     "x": -0.5251,
+     "y": 2.1765,
+     "z": 4.0029
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|TEST",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_FIRE.et",
+    "pivot": {
+     "x": -0.52507,
+     "y": 2.17648,
+     "z": 4.0029
+    },
+    "axis": {
+     "x": 0.17365,
+     "y": 0.98481,
+     "z": -0.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.0035
+    ]
+   },
+   {
+    "id": "OXY_QTY",
+    "name": "OXY QTY",
+    "position": {
+     "x": -0.5241,
+     "y": 2.1828,
+     "z": 4.0247
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|TEST",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_OXY_QTY.et",
+    "pivot": {
+     "x": -0.52596,
+     "y": 2.17451,
+     "z": 4.02488
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     20.0,
+     -20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "MAL_IND",
+    "name": "MAL IND",
+    "position": {
+     "x": -0.5255,
+     "y": 2.1766,
+     "z": 4.0474
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|TEST",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MAL_IND.et",
+    "pivot": {
+     "x": -0.52549,
+     "y": 2.17656,
+     "z": 4.04741
+    },
+    "axis": {
+     "x": 0.17365,
+     "y": 0.98481,
+     "z": -0.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.0035
+    ]
+   },
+   {
+    "id": "PROBE_HEAT",
+    "name": "PROBE HEAT",
+    "position": {
+     "x": -0.4845,
+     "y": 2.1758,
+     "z": 3.9978
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 3,
+    "start": 1,
+    "places": "TEST|OFF|PROBE HEAT",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_PROBE_HEAT.et",
+    "pivot": {
+     "x": -0.48632,
+     "y": 2.16752,
+     "z": 3.99794
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     20.0,
+     -0.0,
+     -20.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "FUNCTION",
+    "name": "FUNCTION",
+    "position": {
+     "x": -0.2813,
+     "y": 2.1628,
+     "z": 4.6512
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "1/4|2/4|3/4|4/4",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_FUNCTION.et",
+    "pivot": {
+     "x": -0.28043,
+     "y": 2.16316,
+     "z": 4.65069
+    },
+    "axis": {
+     "x": -0.17329,
+     "y": -0.9811,
+     "z": 0.0861
+    },
+    "turns": [
+     -0.0,
+     -18.0,
+     -36.0,
+     -54.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "MODE2",
+    "name": "MODE",
+    "position": {
+     "x": -0.3083,
+     "y": 2.1676,
+     "z": 4.6521
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "1/4|2/4|3/4|4/4",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MODE2.et",
+    "pivot": {
+     "x": -0.30725,
+     "y": 2.16778,
+     "z": 4.65154
+    },
+    "axis": {
+     "x": -0.17405,
+     "y": -0.98087,
+     "z": 0.08717
+    },
+    "turns": [
+     -0.0,
+     -36.0,
+     -72.0,
+     -108.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "COMM1",
+    "name": "COMM1",
+    "position": {
+     "x": -0.381,
+     "y": 2.1756,
+     "z": 4.5794
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "1/4|2/4|3/4|4/4",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_COMM1.et",
+    "pivot": {
+     "x": -0.38186,
+     "y": 2.16636,
+     "z": 4.57951
+    },
+    "axis": {
+     "x": -0.17279,
+     "y": -0.97992,
+     "z": 0.0995
+    },
+    "turns": [
+     90.0,
+     6.67,
+     -76.67,
+     -160.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "COMM2",
+    "name": "COMM2",
+    "position": {
+     "x": -0.3501,
+     "y": 2.1702,
+     "z": 4.5794
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "1/4|2/4|3/4|4/4",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_COMM2.et",
+    "pivot": {
+     "x": -0.35102,
+     "y": 2.16092,
+     "z": 4.5795
+    },
+    "axis": {
+     "x": -0.17279,
+     "y": -0.97992,
+     "z": 0.0995
+    },
+    "turns": [
+     120.0,
+     36.67,
+     -46.67,
+     -130.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "INTERCOM",
+    "name": "INTERCOM",
+    "position": {
+     "x": -0.3819,
+     "y": 2.1686,
+     "z": 4.5034
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "1/4|2/4|3/4|4/4",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_INTERCOM.et",
+    "pivot": {
+     "x": -0.38186,
+     "y": 2.16824,
+     "z": 4.50371
+    },
+    "axis": {
+     "x": -0.17365,
+     "y": -0.98481,
+     "z": -0.0
+    },
+    "turns": [
+     120.0,
+     36.67,
+     -46.67,
+     -130.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "TACAN",
+    "name": "TACAN",
+    "position": {
+     "x": -0.3515,
+     "y": 2.1614,
+     "z": 4.5067
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "1/4|2/4|3/4|4/4",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_TACAN.et",
+    "pivot": {
+     "x": -0.35154,
+     "y": 2.16119,
+     "z": 4.50692
+    },
+    "axis": {
+     "x": -0.17365,
+     "y": -0.98481,
+     "z": -0.0
+    },
+    "turns": [
+     120.0,
+     36.67,
+     -46.67,
+     -130.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "1",
+    "name": "1",
+    "position": {
+     "x": -0.3503,
+     "y": 2.1526,
+     "z": 4.4624
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "2",
+    "name": "2",
+    "position": {
+     "x": -0.3301,
+     "y": 2.1491,
+     "z": 4.4625
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "3",
+    "name": "3",
+    "position": {
+     "x": -0.3099,
+     "y": 2.1455,
+     "z": 4.4624
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "FRM",
+    "name": "FRM",
+    "position": {
+     "x": -0.3101,
+     "y": 2.1438,
+     "z": 4.4422
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "SPL",
+    "name": "SPL",
+    "position": {
+     "x": -0.2899,
+     "y": 2.1403,
+     "z": 4.4421
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "XMIT",
+    "name": "XMIT",
+    "position": {
+     "x": -0.3692,
+     "y": 2.1633,
+     "z": 4.4501
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_XMIT.et",
+    "pivot": {
+     "x": -0.37107,
+     "y": 2.15503,
+     "z": 4.45127
+    },
+    "axis": {
+     "x": 0.98481,
+     "y": -0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     -20.0,
+     20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "HUD_FWD",
+    "name": "HUD FWD",
+    "position": {
+     "x": -0.3,
+     "y": 2.1418,
+     "z": 4.3807
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "1/4|2/4|3/4|4/4",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_HUD_FWD.et",
+    "pivot": {
+     "x": -0.30167,
+     "y": 2.13349,
+     "z": 4.38088
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     -10.0,
+     -0.0,
+     10.0,
+     20.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "AVTR",
+    "name": "AVTR",
+    "position": {
+     "x": -0.3396,
+     "y": 2.1529,
+     "z": 4.3906
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_AVTR.et",
+    "pivot": {
+     "x": -0.33957,
+     "y": 2.15289,
+     "z": 4.39058
+    },
+    "axis": {
+     "x": 0.17365,
+     "y": 0.98481,
+     "z": -0.0
+    },
+    "turns": [
+     0.0,
+     0.0
+    ],
+    "slides": [
+     0.0,
+     -0.0035
+    ]
+   },
+   {
+    "id": "MASTER2",
+    "name": "MASTER",
+    "position": {
+     "x": -0.4508,
+     "y": 2.1674,
+     "z": 4.2361
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "1/4|2/4|3/4|4/4",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MASTER2.et",
+    "pivot": {
+     "x": -0.45392,
+     "y": 2.16151,
+     "z": 4.23368
+    },
+    "axis": {
+     "x": 0.17365,
+     "y": 0.98481,
+     "z": -0.0
+    },
+    "turns": [
+     -45.0,
+     2.0,
+     49.0,
+     96.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "M_4",
+    "name": "M 4",
+    "position": {
+     "x": -0.4548,
+     "y": 2.1676,
+     "z": 4.3231
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "1/4|2/4|3/4|4/4",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_M_4.et",
+    "pivot": {
+     "x": -0.45796,
+     "y": 2.16171,
+     "z": 4.32063
+    },
+    "axis": {
+     "x": 0.17365,
+     "y": 0.98481,
+     "z": -0.0
+    },
+    "turns": [
+     -45.0,
+     2.0,
+     49.0,
+     96.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "ENABLE",
+    "name": "ENABLE",
+    "position": {
+     "x": -0.456,
+     "y": 2.1708,
+     "z": 4.2764
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ENABLE.et",
+    "pivot": {
+     "x": -0.45784,
+     "y": 2.1625,
+     "z": 4.27659
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     20.0,
+     -20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "REPLY",
+    "name": "REPLY",
+    "position": {
+     "x": -0.4111,
+     "y": 2.1629,
+     "z": 4.2337
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_REPLY.et",
+    "pivot": {
+     "x": -0.41289,
+     "y": 2.15457,
+     "z": 4.23382
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     20.0,
+     -20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "ANTI_COLL",
+    "name": "ANTI COLL",
+    "position": {
+     "x": -0.364,
+     "y": 2.1546,
+     "z": 4.2385
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "OFF|1|2|3",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ANTI_COLL.et",
+    "pivot": {
+     "x": -0.36584,
+     "y": 2.14628,
+     "z": 4.23864
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     20.0,
+     6.67,
+     -6.67,
+     -20.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "FLASH",
+    "name": "FLASH",
+    "position": {
+     "x": -0.3636,
+     "y": 2.1545,
+     "z": 4.2696
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "STEADY|FLASH",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_FLASH.et",
+    "pivot": {
+     "x": -0.36544,
+     "y": 2.14621,
+     "z": 4.26977
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     20.0,
+     -20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "FORM",
+    "name": "FORM",
+    "position": {
+     "x": -0.3229,
+     "y": 2.1474,
+     "z": 4.2441
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "OFF|1|2|BRT",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_FORM.et",
+    "pivot": {
+     "x": -0.32506,
+     "y": 2.13129,
+     "z": 4.24397
+    },
+    "axis": {
+     "x": -0.17365,
+     "y": -0.98481,
+     "z": -0.0
+    },
+    "turns": [
+     90.0,
+     60.0,
+     30.0,
+     -0.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "MASTER3",
+    "name": "MASTER",
+    "position": {
+     "x": -0.3206,
+     "y": 2.1469,
+     "z": 4.2831
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 5,
+    "start": 0,
+    "places": "OFF|ALL|A-C|FORM|NORM",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MASTER3.et",
+    "pivot": {
+     "x": -0.32226,
+     "y": 2.1386,
+     "z": 4.2833
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     20.0,
+     10.0,
+     -0.0,
+     -10.0,
+     -20.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "ROLL",
+    "name": "ROLL",
+    "position": {
+     "x": -0.3969,
+     "y": 2.1374,
+     "z": 4.0845
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 11,
+    "start": 5,
+    "places": "-5|-4|-3|-2|-1|0|+1|+2|+3|+4|+5",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ROLL.et",
+    "pivot": {
+     "x": -0.39674,
+     "y": 2.13737,
+     "z": 4.08448
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     -90.0,
+     -72.0,
+     -54.0,
+     -36.0,
+     -18.0,
+     -0.0,
+     18.0,
+     36.0,
+     54.0,
+     72.0,
+     90.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "PITCH",
+    "name": "PITCH",
+    "position": {
+     "x": -0.3385,
+     "y": 2.1271,
+     "z": 4.1668
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 11,
+    "start": 5,
+    "places": "-5|-4|-3|-2|-1|0|+1|+2|+3|+4|+5",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_PITCH.et",
+    "pivot": {
+     "x": -0.33855,
+     "y": 2.12711,
+     "z": 4.16699
+    },
+    "axis": {
+     "x": 0.98481,
+     "y": -0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     -90.0,
+     -72.0,
+     -54.0,
+     -36.0,
+     -18.0,
+     -0.0,
+     18.0,
+     36.0,
+     54.0,
+     72.0,
+     90.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "YAW",
+    "name": "YAW",
+    "position": {
+     "x": -0.3419,
+     "y": 2.1489,
+     "z": 4.0982
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 11,
+    "start": 5,
+    "places": "-5|-4|-3|-2|-1|0|+1|+2|+3|+4|+5",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_YAW.et",
+    "pivot": {
+     "x": -0.34201,
+     "y": 2.14453,
+     "z": 4.09823
+    },
+    "axis": {
+     "x": 0.17365,
+     "y": 0.98481,
+     "z": -0.0
+    },
+    "turns": [
+     -90.0,
+     -72.0,
+     -54.0,
+     -36.0,
+     -18.0,
+     -0.0,
+     18.0,
+     36.0,
+     54.0,
+     72.0,
+     90.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "AP_DISC",
+    "name": "AP DISC",
+    "position": {
+     "x": -0.4046,
+     "y": 2.1617,
+     "z": 4.1704
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_AP_DISC.et",
+    "pivot": {
+     "x": -0.40646,
+     "y": 2.15344,
+     "z": 4.1704
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "turns": [
+     20.0,
+     -20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "L_HDPT",
+    "name": "L HDPT",
+    "position": {
+     "x": 0.3652,
+     "y": 2.1828,
+     "z": 4.7048
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_L_HDPT.et",
+    "pivot": {
+     "x": 0.36722,
+     "y": 2.17382,
+     "z": 4.70642
+    },
+    "axis": {
+     "x": -0.98481,
+     "y": -0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     20.0,
+     -20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "R_HDPT",
+    "name": "R HDPT",
+    "position": {
+     "x": 0.3926,
+     "y": 2.1876,
+     "z": 4.7048
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_R_HDPT.et",
+    "pivot": {
+     "x": 0.39458,
+     "y": 2.17864,
+     "z": 4.70642
+    },
+    "axis": {
+     "x": -0.98481,
+     "y": -0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     20.0,
+     -20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "FCR",
+    "name": "FCR",
+    "position": {
+     "x": 0.4196,
+     "y": 2.1924,
+     "z": 4.7048
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_FCR.et",
+    "pivot": {
+     "x": 0.42159,
+     "y": 2.18341,
+     "z": 4.70642
+    },
+    "axis": {
+     "x": -0.98481,
+     "y": -0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     20.0,
+     -20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "RDR_ALT",
+    "name": "RDR ALT",
+    "position": {
+     "x": 0.4466,
+     "y": 2.1972,
+     "z": 4.7048
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 3,
+    "start": 0,
+    "places": "OFF|STBY|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_RDR_ALT.et",
+    "pivot": {
+     "x": 0.44856,
+     "y": 2.18816,
+     "z": 4.70642
+    },
+    "axis": {
+     "x": -0.98481,
+     "y": -0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     25.0,
+     -0.0,
+     -25.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "ZEROIZE",
+    "name": "ZEROIZE",
+    "position": {
+     "x": 0.3062,
+     "y": 2.1636,
+     "z": 4.6048
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 4,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ZEROIZE.et",
+    "pivot": {
+     "x": 0.30615,
+     "y": 2.1636,
+     "z": 4.60483
+    },
+    "axis": {
+     "x": 1.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "turns": [
+     -26.0,
+     26.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "VOICE",
+    "name": "VOICE",
+    "position": {
+     "x": 0.3078,
+     "y": 2.1493,
+     "z": 4.4709
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_VOICE.et",
+    "pivot": {
+     "x": -0.31462,
+     "y": 2.03101,
+     "z": 4.47142
+    },
+    "axis": {
+     "x": -0.98481,
+     "y": -0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     -25.0,
+     25.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "VV_VAH",
+    "name": "VV/VAH",
+    "position": {
+     "x": 0.3636,
+     "y": 2.1821,
+     "z": 4.6686
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 3,
+    "start": 2,
+    "places": "OFF|VAH|VV/VAH",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_VV_VAH.et",
+    "pivot": {
+     "x": 0.36621,
+     "y": 2.17066,
+     "z": 4.67063
+    },
+    "axis": {
+     "x": -0.98481,
+     "y": -0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     35.0,
+     -0.0,
+     -35.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "SPEED",
+    "name": "SPEED",
+    "position": {
+     "x": 0.3652,
+     "y": 2.1757,
+     "z": 4.6355
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 3,
+    "start": 2,
+    "places": "GND SPD|TAS|CAS",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_SPEED.et",
+    "pivot": {
+     "x": 0.367,
+     "y": 2.16742,
+     "z": 4.63608
+    },
+    "axis": {
+     "x": -0.98481,
+     "y": -0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     35.0,
+     -0.0,
+     -35.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "ATT_FPM",
+    "name": "ATT/FPM",
+    "position": {
+     "x": 0.3939,
+     "y": 2.1874,
+     "z": 4.668
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 3,
+    "start": 2,
+    "places": "OFF|FPM|ATT/FPM",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ATT_FPM.et",
+    "pivot": {
+     "x": 0.39649,
+     "y": 2.176,
+     "z": 4.67006
+    },
+    "axis": {
+     "x": -0.98481,
+     "y": -0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     35.0,
+     -0.0,
+     -35.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "ALT",
+    "name": "ALT",
+    "position": {
+     "x": 0.3951,
+     "y": 2.181,
+     "z": 4.6357
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 3,
+    "start": 1,
+    "places": "AUTO|BARO|RADAR",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ALT.et",
+    "pivot": {
+     "x": 0.39692,
+     "y": 2.1727,
+     "z": 4.63629
+    },
+    "axis": {
+     "x": -0.98481,
+     "y": -0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     35.0,
+     -0.0,
+     -35.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "DED_DATA",
+    "name": "DED DATA",
+    "position": {
+     "x": 0.4256,
+     "y": 2.1896,
+     "z": 4.6715
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 3,
+    "start": 0,
+    "places": "OFF|PFL|DED",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_DED_DATA.et",
+    "pivot": {
+     "x": 0.42742,
+     "y": 2.18131,
+     "z": 4.67214
+    },
+    "axis": {
+     "x": -0.98481,
+     "y": -0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     35.0,
+     -0.0,
+     -35.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "BRT",
+    "name": "BRT",
+    "position": {
+     "x": 0.4255,
+     "y": 2.1863,
+     "z": 4.6357
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 3,
+    "start": 2,
+    "places": "NIGHT|AUTO|DAY",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_BRT.et",
+    "pivot": {
+     "x": 0.42729,
+     "y": 2.17805,
+     "z": 4.63631
+    },
+    "axis": {
+     "x": -0.98481,
+     "y": -0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     35.0,
+     -0.0,
+     -35.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "DEPR_RET",
+    "name": "DEPR RET",
+    "position": {
+     "x": 0.4528,
+     "y": 2.1953,
+     "z": 4.6706
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 3,
+    "start": 0,
+    "places": "OFF|PRI|STBY",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_DEPR_RET.et",
+    "pivot": {
+     "x": 0.45466,
+     "y": 2.18706,
+     "z": 4.67118
+    },
+    "axis": {
+     "x": -0.98481,
+     "y": -0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     35.0,
+     -0.0,
+     -35.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "TEST",
+    "name": "TEST",
+    "position": {
+     "x": 0.4545,
+     "y": 2.1914,
+     "z": 4.6356
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_TEST.et",
+    "pivot": {
+     "x": 0.45634,
+     "y": 2.18317,
+     "z": 4.63618
+    },
+    "axis": {
+     "x": -0.98481,
+     "y": -0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     35.0,
+     -35.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "CONSENT",
+    "name": "CONSENT",
+    "position": {
+     "x": 0.4968,
+     "y": 2.1987,
+     "z": 4.6447
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 4,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_CONSENT.et",
+    "pivot": {
+     "x": 0.49685,
+     "y": 2.19868,
+     "z": 4.64468
+    },
+    "axis": {
+     "x": 1.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "turns": [
+     -26.0,
+     26.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "PLAIN",
+    "name": "PLAIN",
+    "position": {
+     "x": 0.5014,
+     "y": 2.1949,
+     "z": 4.5911
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_PLAIN.et",
+    "pivot": {
+     "x": 0.50321,
+     "y": 2.18663,
+     "z": 4.5913
+    },
+    "axis": {
+     "x": -0.98481,
+     "y": -0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     25.0,
+     -25.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "CONSOLES",
+    "name": "CONSOLES",
+    "position": {
+     "x": 0.3714,
+     "y": 2.1613,
+     "z": 4.5924
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "OFF|1|2|BRT",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_CONSOLES.et",
+    "pivot": {
+     "x": 0.36972,
+     "y": 2.16616,
+     "z": 4.59228
+    },
+    "axis": {
+     "x": -0.17365,
+     "y": 0.98481,
+     "z": -0.0
+    },
+    "turns": [
+     -135.0,
+     -61.0,
+     13.0,
+     87.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "INST_PNL",
+    "name": "INST PNL",
+    "position": {
+     "x": 0.4127,
+     "y": 2.1686,
+     "z": 4.5924
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "OFF|1|2|BRT",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_INST_PNL.et",
+    "pivot": {
+     "x": 0.41107,
+     "y": 2.17345,
+     "z": 4.59228
+    },
+    "axis": {
+     "x": -0.17365,
+     "y": 0.98481,
+     "z": -0.0
+    },
+    "turns": [
+     -135.0,
+     -61.0,
+     13.0,
+     87.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "DED",
+    "name": "DED",
+    "position": {
+     "x": 0.4526,
+     "y": 2.1762,
+     "z": 4.5924
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 3,
+    "places": "OFF|1|2|BRT",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_DED.et",
+    "pivot": {
+     "x": 0.451,
+     "y": 2.1805,
+     "z": 4.59228
+    },
+    "axis": {
+     "x": -0.17365,
+     "y": 0.98481,
+     "z": -0.0
+    },
+    "turns": [
+     -135.0,
+     -61.0,
+     13.0,
+     87.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "FLOOD",
+    "name": "FLOOD",
+    "position": {
+     "x": 0.3723,
+     "y": 2.1565,
+     "z": 4.5433
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "OFF|1|2|BRT",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_FLOOD.et",
+    "pivot": {
+     "x": 0.37054,
+     "y": 2.16152,
+     "z": 4.54314
+    },
+    "axis": {
+     "x": -0.17365,
+     "y": 0.98481,
+     "z": -0.0
+    },
+    "turns": [
+     -155.0,
+     -45.0,
+     65.0,
+     175.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "MAL",
+    "name": "MAL",
+    "position": {
+     "x": 0.4527,
+     "y": 2.1816,
+     "z": 4.5406
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "OFF|1|2|BRT",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MAL.et",
+    "pivot": {
+     "x": 0.45435,
+     "y": 2.17416,
+     "z": 4.54336
+    },
+    "axis": {
+     "x": -0.98481,
+     "y": -0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     -30.0,
+     -10.0,
+     10.0,
+     30.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "AOA",
+    "name": "AOA",
+    "position": {
+     "x": 0.415,
+     "y": 2.1687,
+     "z": 4.4982
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "OFF|1|2|BRT",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_AOA.et",
+    "pivot": {
+     "x": 0.41704,
+     "y": 2.16055,
+     "z": 4.49929
+    },
+    "axis": {
+     "x": -0.98481,
+     "y": -0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     -30.0,
+     -10.0,
+     10.0,
+     30.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "TEMP",
+    "name": "TEMP",
+    "position": {
+     "x": 0.3897,
+     "y": 2.1585,
+     "z": 4.4489
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "1/4|2/4|3/4|4/4",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_TEMP.et",
+    "pivot": {
+     "x": 0.39062,
+     "y": 2.15323,
+     "z": 4.44903
+    },
+    "axis": {
+     "x": 0.17365,
+     "y": -0.98481,
+     "z": -0.0
+    },
+    "turns": [
+     15.0,
+     -15.0,
+     -45.0,
+     -75.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "SOURCE",
+    "name": "SOURCE",
+    "position": {
+     "x": 0.4511,
+     "y": 2.171,
+     "z": 4.4489
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "OFF|NORM|DUMP|RAM",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_SOURCE.et",
+    "pivot": {
+     "x": 0.45128,
+     "y": 2.16407,
+     "z": 4.44904
+    },
+    "axis": {
+     "x": 0.17365,
+     "y": -0.98481,
+     "z": -0.0
+    },
+    "turns": [
+     45.0,
+     -0.0,
+     -45.0,
+     -90.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "SUPPLY",
+    "name": "SUPPLY",
+    "position": {
+     "x": 0.4847,
+     "y": 2.1724,
+     "z": 4.0488
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_SUPPLY.et",
+    "pivot": {
+     "x": 0.48262,
+     "y": 2.16394,
+     "z": 4.09185
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     -20.0,
+     20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "DILUTER",
+    "name": "DILUTER",
+    "position": {
+     "x": 0.4824,
+     "y": 2.1712,
+     "z": 4.0918
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_DILUTER.et",
+    "pivot": {
+     "x": 0.48262,
+     "y": 2.16394,
+     "z": 4.09185
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     -20.0,
+     20.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "EMERG",
+    "name": "EMERG",
+    "position": {
+     "x": 0.4835,
+     "y": 2.1706,
+     "z": 4.0022
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 3,
+    "start": 1,
+    "places": "TEST MASK|NORMAL|EMERGENCY",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_EMERG.et",
+    "pivot": {
+     "x": 0.48262,
+     "y": 2.16394,
+     "z": 4.09185
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     -20.0,
+     -0.0,
+     20.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "MODE3",
+    "name": "MODE",
+    "position": {
+     "x": 0.4934,
+     "y": 2.1764,
+     "z": 4.3822
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "1/4|2/4|3/4|4/4",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MODE3.et",
+    "pivot": {
+     "x": 0.49706,
+     "y": 2.1701,
+     "z": 4.38221
+    },
+    "axis": {
+     "x": -0.17365,
+     "y": 0.98481,
+     "z": -0.0
+    },
+    "turns": [
+     -60.0,
+     -5.0,
+     50.0,
+     105.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "FILL",
+    "name": "FILL",
+    "position": {
+     "x": 0.4995,
+     "y": 2.1769,
+     "z": 4.3021
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "1/4|2/4|3/4|4/4",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_FILL.et",
+    "pivot": {
+     "x": 0.49796,
+     "y": 2.17026,
+     "z": 4.30468
+    },
+    "axis": {
+     "x": -0.17365,
+     "y": 0.98481,
+     "z": -0.0
+    },
+    "turns": [
+     -0.0,
+     86.33,
+     172.67,
+     259.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "VOL",
+    "name": "VOL",
+    "position": {
+     "x": 0.4548,
+     "y": 2.1659,
+     "z": 4.3816
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 4,
+    "start": 0,
+    "places": "1/4|2/4|3/4|4/4",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_VOL.et",
+    "pivot": {
+     "x": 0.4554,
+     "y": 2.15927,
+     "z": 4.38159
+    },
+    "axis": {
+     "x": -0.17365,
+     "y": 0.98481,
+     "z": -0.0
+    },
+    "turns": [
+     -10.0,
+     56.67,
+     123.33,
+     190.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "PLAIN2",
+    "name": "PLAIN",
+    "position": {
+     "x": 0.4574,
+     "y": 2.1688,
+     "z": 4.3043
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_PLAIN2.et",
+    "pivot": {
+     "x": 0.45753,
+     "y": 2.16342,
+     "z": 4.30431
+    },
+    "axis": {
+     "x": -0.17365,
+     "y": 0.98481,
+     "z": -0.0
+    },
+    "turns": [
+     -60.0,
+     10.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "MMC",
+    "name": "MMC",
+    "position": {
+     "x": 0.4831,
+     "y": 2.1766,
+     "z": 4.2429
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MMC.et",
+    "pivot": {
+     "x": 0.4849,
+     "y": 2.16836,
+     "z": 4.24294
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "turns": [
+     25.0,
+     -25.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "ST_STA",
+    "name": "ST STA",
+    "position": {
+     "x": 0.4831,
+     "y": 2.1766,
+     "z": 4.2119
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ST_STA.et",
+    "pivot": {
+     "x": 0.4849,
+     "y": 2.16836,
+     "z": 4.21198
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "turns": [
+     25.0,
+     -25.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "MFD",
+    "name": "MFD",
+    "position": {
+     "x": 0.4831,
+     "y": 2.1766,
+     "z": 4.1794
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MFD.et",
+    "pivot": {
+     "x": 0.4849,
+     "y": 2.16836,
+     "z": 4.17947
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "turns": [
+     25.0,
+     -25.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "UFC",
+    "name": "UFC",
+    "position": {
+     "x": 0.4831,
+     "y": 2.1766,
+     "z": 4.1479
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_UFC.et",
+    "pivot": {
+     "x": 0.4849,
+     "y": 2.16836,
+     "z": 4.14798
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "turns": [
+     25.0,
+     -25.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "MAP",
+    "name": "MAP",
+    "position": {
+     "x": 0.4534,
+     "y": 2.1775,
+     "z": 4.4977
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_MAP.et",
+    "pivot": {
+     "x": 0.4552,
+     "y": 2.1692,
+     "z": 4.49831
+    },
+    "axis": {
+     "x": -0.98481,
+     "y": -0.17365,
+     "z": -0.0
+    },
+    "turns": [
+     30.0,
+     -30.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "GPS",
+    "name": "GPS",
+    "position": {
+     "x": 0.4329,
+     "y": 2.1678,
+     "z": 4.1794
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_GPS.et",
+    "pivot": {
+     "x": 0.43467,
+     "y": 2.1595,
+     "z": 4.17949
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "turns": [
+     25.0,
+     -25.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "DL",
+    "name": "DL",
+    "position": {
+     "x": 0.4329,
+     "y": 2.1678,
+     "z": 4.1479
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 2,
+    "start": 0,
+    "places": "OFF|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_DL.et",
+    "pivot": {
+     "x": 0.43467,
+     "y": 2.1595,
+     "z": 4.14798
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "turns": [
+     25.0,
+     -25.0
+    ],
+    "slides": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "INS",
+    "name": "INS",
+    "position": {
+     "x": 0.434,
+     "y": 2.1647,
+     "z": 4.2293
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 1,
+    "positions": 6,
+    "start": 0,
+    "places": "OFF|STOR HDG|NORM|NAV|INFLT ALIGN|ATT",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_INS.et",
+    "pivot": {
+     "x": 0.43466,
+     "y": 2.15939,
+     "z": 4.22928
+    },
+    "axis": {
+     "x": -0.17365,
+     "y": 0.98481,
+     "z": -0.0
+    },
+    "turns": [
+     -150.0,
+     -102.0,
+     -54.0,
+     -6.0,
+     42.0,
+     90.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "ENGINE",
+    "name": "ENGINE",
+    "position": {
+     "x": 0.5228,
+     "y": 2.1843,
+     "z": 4.2288
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 3,
+    "start": 1,
+    "places": "OFF|AUTO|ON",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_ENGINE.et",
+    "pivot": {
+     "x": 0.52478,
+     "y": 2.17517,
+     "z": 4.22919
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     -25.0,
+     -0.0,
+     25.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "IFF",
+    "name": "IFF",
+    "position": {
+     "x": 0.5225,
+     "y": 2.1836,
+     "z": 4.1786
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 3,
+    "start": 1,
+    "places": "LOWER|NORM|UPPER",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_IFF.et",
+    "pivot": {
+     "x": 0.52478,
+     "y": 2.17517,
+     "z": 4.22919
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     -25.0,
+     -0.0,
+     25.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "UHF",
+    "name": "UHF",
+    "position": {
+     "x": 0.5224,
+     "y": 2.1836,
+     "z": 4.1517
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 0,
+    "positions": 3,
+    "start": 1,
+    "places": "LOWER|NORM|UPPER",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_SW_UHF.et",
+    "pivot": {
+     "x": 0.52478,
+     "y": 2.17517,
+     "z": 4.22919
+    },
+    "axis": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -1.0
+    },
+    "turns": [
+     -25.0,
+     -0.0,
+     25.0
+    ],
+    "slides": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "DTU",
+    "name": "DTU",
+    "position": {
+     "x": 0.3731,
+     "y": 2.1486,
+     "z": 4.0489
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "LOCK",
+    "name": "LOCK",
+    "position": {
+     "x": 0.3734,
+     "y": 2.1467,
+     "z": 4.0489
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "SPD_BRK",
+    "name": "SPEED BRAKE",
+    "position": {
+     "x": -0.353,
+     "y": 2.344,
+     "z": 4.568
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.01,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "THR_DGFT",
+    "name": "DOGFIGHT / MSL OVRD",
+    "position": {
+     "x": -0.372,
+     "y": 2.345,
+     "z": 4.576
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.009,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "THR_ANT",
+    "name": "ANT ELEV",
+    "position": {
+     "x": -0.342,
+     "y": 2.331,
+     "z": 4.587
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.01,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "THR_CURSOR",
+    "name": "RDR CURSOR",
+    "position": {
+     "x": -0.363,
+     "y": 2.313,
+     "z": 4.548
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.009,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "THR_UNCAGE",
+    "name": "MAN RNG / UNCAGE",
+    "position": {
+     "x": -0.373,
+     "y": 2.329,
+     "z": 4.601
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.009,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "THR_IDLE",
+    "name": "THROTTLE IDLE / CUTOFF",
+    "position": {
+     "x": -0.345,
+     "y": 2.265,
+     "z": 4.525
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.0,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "STK_WPN",
+    "name": "WPN REL",
+    "position": {
+     "x": 0.2359,
+     "y": 2.4438,
+     "z": 4.4934
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.01,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "STK_TMS_UP",
+    "name": "TMS FWD",
+    "position": {
+     "x": 0.2659,
+     "y": 2.4598,
+     "z": 4.4934
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.007,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "STK_TMS_DN",
+    "name": "TMS AFT",
+    "position": {
+     "x": 0.2659,
+     "y": 2.4358,
+     "z": 4.4934
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.007,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "STK_TMS_RT",
+    "name": "TMS RIGHT",
+    "position": {
+     "x": 0.2799,
+     "y": 2.4478,
+     "z": 4.4934
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.007,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "STK_DMS",
+    "name": "DMS (SOI)",
+    "position": {
+     "x": 0.2449,
+     "y": 2.3978,
+     "z": 4.4874
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "STK_MSL",
+    "name": "MSL STEP",
+    "position": {
+     "x": 0.2709,
+     "y": 2.3938,
+     "z": 4.4874
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "STK_CMS",
+    "name": "CMS FWD",
+    "position": {
+     "x": 0.2349,
+     "y": 2.3718,
+     "z": 4.4874
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.01,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   },
+   {
+    "id": "STK_FOV",
+    "name": "EXPAND / FOV",
+    "position": {
+     "x": 0.2669,
+     "y": 2.3178,
+     "z": 4.5084
+    },
+    "up": {
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    "on": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0
+    },
+    "radius": 0.011,
+    "kind": 2,
+    "positions": 2,
+    "start": 0,
+    "places": ""
+   }
+  ],
+  "gauges": [
+   {
+    "name": "F16C_G_ASI_face",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_G_ASI_face.et",
+    "pivot": {
+     "x": -0.04266,
+     "y": 2.48269,
+     "z": 4.98056
+    },
+    "terms": [
+     {
+      "value": 0,
+      "slide": false,
+      "centre": {
+       "x": -0.04285,
+       "y": 2.47796,
+       "z": 4.9843
+      },
+      "axis": {
+       "x": 0.0,
+       "y": -0.34202,
+       "z": 0.93969
+      },
+      "in": [
+       0.0,
+       40.0,
+       75.0,
+       100.0,
+       117.0,
+       135.0,
+       150.0,
+       170.0,
+       185.0,
+       200.0,
+       250.0,
+       300.0,
+       350.0,
+       400.0,
+       500.0,
+       600.0,
+       700.0,
+       800.0
+      ],
+      "out": [
+       -0.0,
+       -16.0,
+       -31.0,
+       -45.0,
+       -61.0,
+       -75.0,
+       -90.0,
+       -104.0,
+       -120.0,
+       -134.0,
+       -156.0,
+       -180.0,
+       -204.0,
+       -224.0,
+       -251.0,
+       -280.0,
+       -305.0,
+       -332.0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "F16C_G_ASI_mach_scale",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_G_ASI_mach_scale.et",
+    "pivot": {
+     "x": -0.04277,
+     "y": 2.47913,
+     "z": 4.98097
+    },
+    "terms": [
+     {
+      "value": 0,
+      "slide": false,
+      "centre": {
+       "x": -0.04285,
+       "y": 2.47796,
+       "z": 4.9843
+      },
+      "axis": {
+       "x": 0.0,
+       "y": -0.34202,
+       "z": 0.93969
+      },
+      "in": [
+       0.0,
+       40.0,
+       75.0,
+       100.0,
+       117.0,
+       135.0,
+       150.0,
+       170.0,
+       185.0,
+       200.0,
+       250.0,
+       300.0,
+       350.0,
+       400.0,
+       500.0,
+       600.0,
+       700.0,
+       800.0
+      ],
+      "out": [
+       -0.0,
+       -16.0,
+       -31.0,
+       -45.0,
+       -61.0,
+       -75.0,
+       -90.0,
+       -104.0,
+       -120.0,
+       -134.0,
+       -156.0,
+       -180.0,
+       -204.0,
+       -224.0,
+       -251.0,
+       -280.0,
+       -305.0,
+       -332.0
+      ]
+     },
+     {
+      "value": 1,
+      "slide": false,
+      "centre": {
+       "x": -0.04285,
+       "y": 2.47796,
+       "z": 4.9843
+      },
+      "axis": {
+       "x": 0.0,
+       "y": 0.34202,
+       "z": -0.93969
+      },
+      "in": [
+       0.0,
+       0.8,
+       1.4,
+       2.2,
+       2.6
+      ],
+      "out": [
+       -0.0,
+       -90.0,
+       -180.0,
+       -270.0,
+       -315.0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "F16C_G_RPM_needle",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_G_RPM_needle.et",
+    "pivot": {
+     "x": 0.25792,
+     "y": 2.48812,
+     "z": 4.97663
+    },
+    "terms": [
+     {
+      "value": 2,
+      "slide": false,
+      "centre": {
+       "x": 0.25788,
+       "y": 2.47898,
+       "z": 4.98111
+      },
+      "axis": {
+       "x": 0.0,
+       "y": -0.42262,
+       "z": 0.90631
+      },
+      "in": [
+       0.0,
+       60.0,
+       100.0,
+       110.0
+      ],
+      "out": [
+       -0.0,
+       -122.0,
+       -328.0,
+       -328.0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "F16C_G_FTIT_needle",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_G_FTIT_needle.et",
+    "pivot": {
+     "x": 0.27903,
+     "y": 2.43125,
+     "z": 4.95006
+    },
+    "terms": [
+     {
+      "value": 3,
+      "slide": false,
+      "centre": {
+       "x": 0.27251,
+       "y": 2.42791,
+       "z": 4.9573
+      },
+      "axis": {
+       "x": 0.0,
+       "y": -0.42262,
+       "z": 0.90631
+      },
+      "in": [
+       0.0,
+       200.0,
+       700.0,
+       800.0,
+       900.0,
+       1000.0,
+       1200.0
+      ],
+      "out": [
+       -0.0,
+       -18.5,
+       -117.5,
+       -177.5,
+       -237.5,
+       -297.5,
+       -337.5
+      ]
+     }
+    ]
+   },
+   {
+    "name": "F16C_G_NOZ_POS_needle",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_G_NOZ_POS_needle.et",
+    "pivot": {
+     "x": 0.25731,
+     "y": 2.52928,
+     "z": 4.99527
+    },
+    "terms": [
+     {
+      "value": 4,
+      "slide": false,
+      "centre": {
+       "x": 0.25383,
+       "y": 2.52465,
+       "z": 5.00241
+      },
+      "axis": {
+       "x": 0.0,
+       "y": -0.42262,
+       "z": 0.90631
+      },
+      "in": [
+       0.0,
+       1.0
+      ],
+      "out": [
+       -0.0,
+       -250.0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "F16C_G_FUEL_FR_needle_grp",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_G_FUEL_FR_needle_grp.et",
+    "pivot": {
+     "x": 0.34487,
+     "y": 2.3793,
+     "z": 4.95567
+    },
+    "terms": [
+     {
+      "value": 5,
+      "slide": false,
+      "centre": {
+       "x": 0.35257,
+       "y": 2.38126,
+       "z": 4.96041
+      },
+      "axis": {
+       "x": 0.21164,
+       "y": -0.69636,
+       "z": 0.68577
+      },
+      "in": [
+       0.0,
+       5000.0
+      ],
+      "out": [
+       -0.0,
+       -245.0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "F16C_G_FUEL_AL_needle_grp",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_G_FUEL_AL_needle_grp.et",
+    "pivot": {
+     "x": 0.34398,
+     "y": 2.37786,
+     "z": 4.95442
+    },
+    "terms": [
+     {
+      "value": 6,
+      "slide": false,
+      "centre": {
+       "x": 0.35257,
+       "y": 2.38126,
+       "z": 4.96041
+      },
+      "axis": {
+       "x": 0.21164,
+       "y": -0.69636,
+       "z": 0.68577
+      },
+      "in": [
+       0.0,
+       5000.0
+      ],
+      "out": [
+       -0.0,
+       -245.0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "F16C_G_FUEL_drum1",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_G_FUEL_drum1.et",
+    "pivot": {
+     "x": 0.34684,
+     "y": 2.36663,
+     "z": 4.9538
+    },
+    "terms": [
+     {
+      "value": 11,
+      "slide": false,
+      "centre": {
+       "x": 0.34706,
+       "y": 2.36681,
+       "z": 4.95328
+      },
+      "axis": {
+       "x": -0.97683,
+       "y": -0.17365,
+       "z": 0.12513
+      },
+      "in": [
+       0.0,
+       100000.0
+      ],
+      "out": [
+       -0.0,
+       -360.0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "F16C_G_FUEL_drum2",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_G_FUEL_drum2.et",
+    "pivot": {
+     "x": 0.35022,
+     "y": 2.36723,
+     "z": 4.95337
+    },
+    "terms": [
+     {
+      "value": 10,
+      "slide": false,
+      "centre": {
+       "x": 0.34999,
+       "y": 2.36733,
+       "z": 4.9529
+      },
+      "axis": {
+       "x": -0.97683,
+       "y": -0.17365,
+       "z": 0.12513
+      },
+      "in": [
+       0.0,
+       10000.0
+      ],
+      "out": [
+       -0.0,
+       -360.0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "F16C_G_FUEL_drum3",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_G_FUEL_drum3.et",
+    "pivot": {
+     "x": 0.35361,
+     "y": 2.36783,
+     "z": 4.95294
+    },
+    "terms": [
+     {
+      "value": 9,
+      "slide": false,
+      "centre": {
+       "x": 0.3539,
+       "y": 2.36803,
+       "z": 4.9524
+      },
+      "axis": {
+       "x": -0.97683,
+       "y": -0.17365,
+       "z": 0.12513
+      },
+      "in": [
+       0.0,
+       1000.0
+      ],
+      "out": [
+       -0.0,
+       -360.0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "F16C_G_FUEL_drum4",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_G_FUEL_drum4.et",
+    "pivot": {
+     "x": 0.35702,
+     "y": 2.36845,
+     "z": 4.95249
+    },
+    "terms": [
+     {
+      "value": 8,
+      "slide": false,
+      "centre": {
+       "x": 0.35683,
+       "y": 2.36855,
+       "z": 4.95203
+      },
+      "axis": {
+       "x": -0.97683,
+       "y": -0.17365,
+       "z": 0.12513
+      },
+      "in": [
+       0.0,
+       100.0
+      ],
+      "out": [
+       -0.0,
+       -360.0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "F16C_G_FUEL_drum5",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_G_FUEL_drum5.et",
+    "pivot": {
+     "x": 0.36046,
+     "y": 2.36904,
+     "z": 4.95206
+    },
+    "terms": [
+     {
+      "value": 7,
+      "slide": false,
+      "centre": {
+       "x": 0.36073,
+       "y": 2.36924,
+       "z": 4.95153
+      },
+      "axis": {
+       "x": -0.97683,
+       "y": -0.17365,
+       "z": 0.12513
+      },
+      "in": [
+       0.0,
+       10.0
+      ],
+      "out": [
+       -0.0,
+       -360.0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "F16C_G_drum1",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_G_drum1.et",
+    "pivot": {
+     "x": 0.18725,
+     "y": 2.59978,
+     "z": 5.04733
+    },
+    "terms": [
+     {
+      "value": 14,
+      "slide": false,
+      "centre": {
+       "x": 0.19945,
+       "y": 2.59996,
+       "z": 5.0473
+      },
+      "axis": {
+       "x": -1.0,
+       "y": 0.0,
+       "z": -0.0
+      },
+      "in": [
+       0.0,
+       10.0
+      ],
+      "out": [
+       -0.0,
+       -360.0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "F16C_G_drum2",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_G_drum2.et",
+    "pivot": {
+     "x": 0.19216,
+     "y": 2.5998,
+     "z": 5.04731
+    },
+    "terms": [
+     {
+      "value": 13,
+      "slide": false,
+      "centre": {
+       "x": 0.19945,
+       "y": 2.59996,
+       "z": 5.0473
+      },
+      "axis": {
+       "x": -1.0,
+       "y": 0.0,
+       "z": -0.0
+      },
+      "in": [
+       0.0,
+       10.0
+      ],
+      "out": [
+       -0.0,
+       -360.0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "F16C_G_drum3",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_G_drum3.et",
+    "pivot": {
+     "x": 0.19705,
+     "y": 2.59981,
+     "z": 5.0473
+    },
+    "terms": [
+     {
+      "value": 12,
+      "slide": false,
+      "centre": {
+       "x": 0.19945,
+       "y": 2.59996,
+       "z": 5.0473
+      },
+      "axis": {
+       "x": -1.0,
+       "y": 0.0,
+       "z": -0.0
+      },
+      "in": [
+       0.0,
+       10.0
+      ],
+      "out": [
+       -0.0,
+       -360.0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "F16C_G_ADI_sphere",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_G_ADI_sphere.et",
+    "pivot": {
+     "x": -0.00057,
+     "y": 2.38798,
+     "z": 4.98065
+    },
+    "terms": [
+     {
+      "value": 15,
+      "slide": false,
+      "centre": {
+       "x": -0.00055,
+       "y": 2.388,
+       "z": 4.98065
+      },
+      "axis": {
+       "x": 0.0,
+       "y": 0.34202,
+       "z": -0.93969
+      },
+      "in": [
+       -180.0,
+       0.0,
+       180.0
+      ],
+      "out": [
+       180.0,
+       -0.0,
+       -180.0
+      ]
+     },
+     {
+      "value": 16,
+      "slide": false,
+      "centre": {
+       "x": -0.00055,
+       "y": 2.388,
+       "z": 4.98065
+      },
+      "axis": {
+       "x": 1.0,
+       "y": 0.0,
+       "z": -0.0
+      },
+      "in": [
+       -90.0,
+       0.0,
+       90.0
+      ],
+      "out": [
+       90.0,
+       -0.0,
+       -90.0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "F16C_G_ADI_bank_index",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_G_ADI_bank_index.et",
+    "pivot": {
+     "x": -0.00055,
+     "y": 2.39473,
+     "z": 4.9617
+    },
+    "terms": [
+     {
+      "value": 15,
+      "slide": false,
+      "centre": {
+       "x": -0.00055,
+       "y": 2.39796,
+       "z": 4.9533
+      },
+      "axis": {
+       "x": 0.0,
+       "y": 0.34202,
+       "z": -0.93969
+      },
+      "in": [
+       -180.0,
+       0.0,
+       180.0
+      ],
+      "out": [
+       180.0,
+       -0.0,
+       -180.0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "F16C_G_ring",
+    "model": "Prefabs/Vehicles/Planes/F16C/Switches/ISA_FC_F16C_G_ring.et",
+    "pivot": {
+     "x": 0.28048,
+     "y": 2.36944,
+     "z": 4.93742
+    },
+    "terms": [
+     {
+      "value": 17,
+      "slide": false,
+      "centre": {
+       "x": 0.28045,
+       "y": 2.36695,
+       "z": 4.9373
+      },
+      "axis": {
+       "x": 0.0,
+       "y": 1.0,
+       "z": -0.0
+      },
+      "in": [
+       0.0,
+       360.0
+      ],
+      "out": [
+       -0.0,
+       -360.0
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

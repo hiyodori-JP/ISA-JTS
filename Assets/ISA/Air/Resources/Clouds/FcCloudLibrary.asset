@@ -1,0 +1,326 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c7831b5a4b5e0a479323794416bbfcb, type: 3}
+  m_Name: FcCloudLibrary
+  m_EditorClassIdentifier: ISA.Air::ISA.Air.FcCloudLibrary
+  weatherSize: 1200
+  maxDistance: 160000
+  profiles:
+  - kind: 0
+    label: "\u5DFB\u96F2 Ci"
+    bottom: 8500
+    top: 9800
+    shape: 4
+    extinction: 0.0015
+    shapeSize: 9000
+    detailSize: 900
+    erosion: 0.6
+    cellPeriod: 60000
+    stretch: 6
+    rain: 0
+  - kind: 1
+    label: "\u5DFB\u7A4D\u96F2 Cc"
+    bottom: 7500
+    top: 7900
+    shape: 1
+    extinction: 0.004
+    shapeSize: 900
+    detailSize: 120
+    erosion: 0.55
+    cellPeriod: 4000
+    stretch: 1
+    rain: 0
+  - kind: 2
+    label: "\u5DFB\u5C64\u96F2 Cs"
+    bottom: 8000
+    top: 9200
+    shape: 0
+    extinction: 0.0004
+    shapeSize: 20000
+    detailSize: 1500
+    erosion: 0.3
+    cellPeriod: 60000
+    stretch: 3
+    rain: 0
+  - kind: 3
+    label: "\u9AD8\u7A4D\u96F2 Ac"
+    bottom: 3500
+    top: 4100
+    shape: 1
+    extinction: 0.012
+    shapeSize: 1500
+    detailSize: 200
+    erosion: 0.55
+    cellPeriod: 14000
+    stretch: 1
+    rain: 0
+  - kind: 4
+    label: "\u9AD8\u5C64\u96F2 As"
+    bottom: 3200
+    top: 4800
+    shape: 0
+    extinction: 0.012
+    shapeSize: 18000
+    detailSize: 1200
+    erosion: 0.25
+    cellPeriod: 60000
+    stretch: 1
+    rain: 0
+  - kind: 5
+    label: "\u5C64\u96F2 St"
+    bottom: 250
+    top: 700
+    shape: 0
+    extinction: 0.025
+    shapeSize: 12000
+    detailSize: 800
+    erosion: 0.3
+    cellPeriod: 60000
+    stretch: 1
+    rain: 0.2
+  - kind: 6
+    label: "\u5C64\u7A4D\u96F2 Sc"
+    bottom: 900
+    top: 1500
+    shape: 1
+    extinction: 0.025
+    shapeSize: 1600
+    detailSize: 220
+    erosion: 0.6
+    cellPeriod: 26000
+    stretch: 1
+    rain: 0
+  - kind: 7
+    label: "\u7A4D\u96F2 Cu"
+    bottom: 1100
+    top: 3300
+    shape: 2
+    extinction: 0.03
+    shapeSize: 1100
+    detailSize: 180
+    erosion: 0.55
+    cellPeriod: 40000
+    stretch: 1
+    rain: 0
+  - kind: 8
+    label: "\u7A4D\u4E71\u96F2 Cb"
+    bottom: 900
+    top: 12000
+    shape: 3
+    extinction: 0.05
+    shapeSize: 3000
+    detailSize: 400
+    erosion: 0.6
+    cellPeriod: 120000
+    stretch: 1
+    rain: 1
+  presets:
+  - preset: 0
+    label: "\u6674\u5929"
+    layers:
+    - kind: 7
+      coverage: 0.3
+      bottom: 1000
+      thickness: 1300
+      density: 1
+      development: 0.15
+      scale: 1
+    - kind: 0
+      coverage: 0.25
+      bottom: -1
+      thickness: -1
+      density: 0.8
+      development: 0
+      scale: 1
+    windFrom: 270
+    windSpeed: 25
+    visibility: 80000
+    rain: 0
+    cloudiness: 0.2
+    evolution: 1
+    seed: 11
+  - preset: 1
+    label: "\u96F2\u91CF\u306E\u591A\u3044\u5929\u6C17"
+    layers:
+    - kind: 7
+      coverage: 0.55
+      bottom: 1100
+      thickness: 4200
+      density: 1
+      development: 0.7
+      scale: 1
+    - kind: 3
+      coverage: 0.3
+      bottom: -1
+      thickness: -1
+      density: 1
+      development: 0.3
+      scale: 1
+    - kind: 2
+      coverage: 0.35
+      bottom: -1
+      thickness: -1
+      density: 1
+      development: 0.3
+      scale: 1
+    windFrom: 250
+    windSpeed: 35
+    visibility: 50000
+    rain: 0
+    cloudiness: 0.6
+    evolution: 1
+    seed: 23
+  - preset: 2
+    label: "\u66C7\u5929"
+    layers:
+    - kind: 6
+      coverage: 0.9
+      bottom: -1
+      thickness: -1
+      density: 1
+      development: 0.3
+      scale: 1
+    - kind: 5
+      coverage: 0.45
+      bottom: -1
+      thickness: -1
+      density: 1
+      development: 0.3
+      scale: 1
+    - kind: 4
+      coverage: 0.8
+      bottom: -1
+      thickness: -1
+      density: 1
+      development: 0.3
+      scale: 1
+    windFrom: 200
+    windSpeed: 30
+    visibility: 20000
+    rain: 0.1
+    cloudiness: 0.95
+    evolution: 0.5
+    seed: 37
+  - preset: 3
+    label: "\u96F7\u96E8"
+    layers:
+    - kind: 8
+      coverage: 0.55
+      bottom: -1
+      thickness: -1
+      density: 1
+      development: 0.3
+      scale: 1
+    - kind: 7
+      coverage: 0.5
+      bottom: 1000
+      thickness: 5500
+      density: 1
+      development: 0.9
+      scale: 1
+    - kind: 4
+      coverage: 0.35
+      bottom: 5500
+      thickness: 1500
+      density: 0.8
+      development: 0
+      scale: 1
+    windFrom: 220
+    windSpeed: 45
+    visibility: 15000
+    rain: 0.8
+    cloudiness: 0.85
+    evolution: 2
+    seed: 41
+  - preset: 4
+    label: "\u9AD8\u5C64\u96F2\u4E3B\u4F53"
+    layers:
+    - kind: 4
+      coverage: 0.7
+      bottom: -1
+      thickness: -1
+      density: 1
+      development: 0.3
+      scale: 1
+    - kind: 2
+      coverage: 0.6
+      bottom: -1
+      thickness: -1
+      density: 1
+      development: 0.3
+      scale: 1
+    - kind: 0
+      coverage: 0.5
+      bottom: -1
+      thickness: -1
+      density: 1
+      development: 0.3
+      scale: 1
+    - kind: 7
+      coverage: 0.12
+      bottom: 1200
+      thickness: 700
+      density: 1
+      development: 0
+      scale: 1
+    windFrom: 260
+    windSpeed: 50
+    visibility: 50000
+    rain: 0
+    cloudiness: 0.7
+    evolution: 1
+    seed: 53
+  - preset: 5
+    label: "\u8907\u6570\u306E\u96F2\u306E\u6DF7\u5728"
+    layers:
+    - kind: 7
+      coverage: 0.4
+      bottom: 1100
+      thickness: 3800
+      density: 1
+      development: 0.55
+      scale: 1
+    - kind: 8
+      coverage: 0.12
+      bottom: -1
+      thickness: -1
+      density: 1
+      development: 0.3
+      scale: 1
+    - kind: 3
+      coverage: 0.4
+      bottom: -1
+      thickness: -1
+      density: 1
+      development: 0.3
+      scale: 1
+    - kind: 1
+      coverage: 0.35
+      bottom: -1
+      thickness: -1
+      density: 1
+      development: 0.3
+      scale: 1
+    - kind: 0
+      coverage: 0.4
+      bottom: -1
+      thickness: -1
+      density: 1
+      development: 0.3
+      scale: 1
+    windFrom: 240
+    windSpeed: 40
+    visibility: 40000
+    rain: 0.2
+    cloudiness: 0.55
+    evolution: 1
+    seed: 67

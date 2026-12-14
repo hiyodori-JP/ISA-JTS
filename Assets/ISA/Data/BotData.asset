@@ -1,0 +1,124 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4263c664d2fa6534fb18f8aa1b7f0f30, type: 3}
+  m_Name: BotData
+  m_EditorClassIdentifier: Assembly-CSharp::BotDef
+  marksmanship: 5
+  handling: 5
+  awareness: 5
+  composure: 5
+  tactics: 5
+  mobility: 5
+  discipline: 5
+  skillDef: {fileID: 11400000, guid: e0692d98f7eca1943b8e15615faac461, type: 2}
+  useSkillLevel: 1
+  holdFireUntilSettled: 0.35
+  weapon: {fileID: 11400000, guid: 4365751e555d5e14089737408405f799, type: 2}
+  showModel: 1
+  magazineCap: 30
+  spareMagazines: -1
+  fallbackHeight: 1.35
+  fallbackForward: 0.6
+  fallbackHoldPosition: {x: 0.12, y: 1.3, z: 0.25}
+  playerDef: {fileID: 0}
+  usePlayerValues: 1
+  crouchMinRange: 30
+  proneMinRange: 90
+  hitCrouchTime: 5
+  stanceChangeTime: 0.7
+  walkSpeed: 2.8
+  runSpeed: 5
+  crouchSpeed: 1
+  proneSpeed: 0.4
+  adsMoveFactor: 0.4
+  strafeFactor: 0.8
+  backwardFactor: 0.6
+  turnSpeed: 240
+  patrolRadius: 15
+  patrolWait: {x: 2, y: 6}
+  maxEngageRange: 60
+  minEngageRange: 12
+  strafeInterval: {x: 2, y: 5}
+  strafeDistance: 3
+  fireAngle: 12
+  aimSettleTime: 1.2
+  spreadUnsettled: 4
+  spreadSettled: 0.6
+  adsMinRange: 15
+  adsSpreadMultiplier: 0.5
+  spreadPerSpeed: 0.25
+  leadFactor: 0.7
+  burstSize: {x: 2, y: 5}
+  burstPause: {x: 0.3, y: 1}
+  reloadBelow: 0.3
+  lookAroundTime: 3
+  arriveDistance: 1.5
+  searchTime: 12
+  cautiousRange: 10
+  personality: 0.2
+  flinchTime: 0.35
+  aimWander: 1.5
+  suppressedCrouchLevel: 0.4
+  bandages: 3
+  bandageTime: 7
+  treatAfterUnseen: 4
+  glanceInterval: {x: 4, y: 9}
+  retreatDistance: 35
+  retreatCooldown: 20
+  stubbornSkill: 1.15
+  blindFireWindow: 8
+  blindFireSpread: 3
+  footstepRadius: 12
+  strideInterval: 0.55
+  viewDistance: 200
+  fieldOfView: 120
+  closeNoticeRadius: 5
+  reactionTime: 0.5
+  loseSightTime: 0.4
+  checkInterval: 0.1
+  foveaAngle: 30
+  peripheralSensitivity: 0.25
+  refDistance: 40
+  motionBonus: 0.25
+  muzzleFlashBonus: 1.5
+  tunnelVision: 0.5
+  alertBonus: 0.4
+  awarenessDecay: 0.3
+  suspicionThreshold: 0.35
+  grassConcealment: 1
+  grassHideStrength: 0.06
+  hearingError: 0.1
+  hearingAngleBase: 3
+  footstepNoticeChance: 0.5
+  memoryTime: 20
+  predictMax: 15
+  baseBravery: 1
+  braveryVariation: 0.3
+  nearMissGain: {x: 0.03, y: 0.14}
+  hitGain: 0.25
+  hitGainPerSeverity: 0.1
+  allyDownGain: 0.3
+  allyDownRange: 40
+  gunshotGain: 0.03
+  gunshotRange: 40
+  outnumberedGain: 0.02
+  countRange: 40
+  calmPerSecond: 0.06
+  allyCalmBonus: 0.4
+  allyCalmRange: 15
+  woundedFloor: 0.5
+  nervousAt: 0.3
+  scaredAt: 0.6
+  panicAt: 0.85
+  spreadBoost: 1.2
+  reactionBoost: 0.5
+  tremorBoost: 2

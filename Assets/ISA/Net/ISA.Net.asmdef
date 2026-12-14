@@ -1,0 +1,22 @@
+{
+    "name": "ISA.Net",
+    "rootNamespace": "ISA.Net",
+    "references": [
+        "FishNet.Runtime",
+        "ISA.Core",
+        "ISA.Air",
+        "Unity.Mathematics",
+        "ISA.World",
+        "ISA.Game",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

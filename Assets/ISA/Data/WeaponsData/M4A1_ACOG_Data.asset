@@ -1,0 +1,296 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10ce653201f6431081bad35ecb0a635a, type: 3}
+  m_Name: M4A1_ACOG_Data
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponDef
+  weaponName: M4A1_ACOG
+  weaponPrefab: {fileID: 7914444709141431282, guid: 3094daaa219514f448b2fa92325ea50a, type: 3}
+  weaponScale: 1
+  weaponWeight: 3.4
+  defaultTopRail: {fileID: 11400000, guid: 084b4dc0754c4a0aa5b79592b6a40218, type: 2}
+  overrideTopRailPosition: 0
+  defaultTopRailPosition: 0.02
+  defaultMuzzle: {fileID: 0}
+  defaultUnderRail: {fileID: 0}
+  defaultSideRailLeft: {fileID: 0}
+  defaultSideRailRight: {fileID: 0}
+  availableModes: 0200000000000000
+  burstCount: 3
+  rpm: 670
+  ammoLevel: 5
+  bulletPrefab: {fileID: 3548284709771096046, guid: a03e86b85d778d148b48e36585952c5f, type: 3}
+  bulletSpeed: 905
+  bulletSpeedAt300m: 650
+  bulletLifeTime: 5
+  bulletGravityMultiplier: 1
+  ricochet: 1
+  ricochetAngle: 15
+  ricochetSpeedKeep: 0.6
+  ricochetChanceAtHighSpeed: 0.35
+  ricochetDragMultiplier: 5
+  ricochetScatter: 10
+  ricochetMaxCount: 2
+  ricochetMinSpeed: 60
+  autoZeroing: 0
+  zeroDistance: 50
+  zeroingHorizontalMOA: 0
+  zeroingVerticalMOA: 2
+  magazineSize: 30
+  startingMagazines: 7
+  hasChamber: 1
+  boltHoldOpen: 1
+  chargeTime: 0.8
+  reloadTime: 3
+  reloadWithChamberTime: 1.8
+  tacticalReloadTime: 2.2
+  aimOffset:
+    hipPosition: {x: 0.1, y: -0.2, z: -0.1}
+    hipRotationOffset: {x: 0, y: -1, z: 0}
+    adsPosition: {x: 0.0005, y: -0.0706, z: -0.1}
+    adsRotationOffset: {x: 0, y: 0, z: 0}
+  adsFOV: 60
+  adsSensitivityMultiplier: 0.3
+  adsSpeedStand: 10
+  adsSpeedCrouch: 8
+  adsSpeedProne: 6
+  adsGunShare: {x: 0, y: 0.75}
+  adsHeadMaxMove: 0.2
+  adsHeadTimeScale: 1
+  adsHeadStart: 0.2
+  adsInTime: 0.2
+  adsOutTime: 0.15
+  adsInOvershoot: 0.1
+  adsInRandomError: {x: 0.003, y: 0.003, z: 0.001}
+  adsInRotationError: {x: 3, y: 3, z: 5}
+  adsOutOvershoot: 0.2
+  adsOutRandomError: {x: 0.005, y: 0.005, z: 0.001}
+  adsOutRotationError: {x: 2, y: 2, z: 5}
+  adsCorrectionDelay: 0.1
+  adsCorrectionTime: 0.3
+  autoAlignAds: 1
+  adsForwardPositionOffset: 0
+  adsSightOffset: {x: 0, y: 0}
+  sprintToFireDelay: 0.3
+  rightHandGripOffset: {x: 0, y: -0.08, z: -0.03}
+  leftHandGripOffset: {x: 0, y: -0.04, z: 0.28}
+  pivotAtStock: 1
+  stockPivotInset: 0.05
+  rotationPivot: {x: 0, y: 0, z: 0}
+  recoilPitch: 3
+  recoilYaw: 2.1
+  recoilBack: 0.01
+  recoilCameraShare: 0.6
+  adsRecoilScale: 0.5
+  adsRecoilGunShare: 0.5
+  recoilRandomness: 0.5
+  recoilBuildShots: 20
+  recoilSustainedScale: 0.8
+  stanceRecoilStand: 1
+  stanceRecoilCrouch: 0.8
+  stanceRecoilProne: 0.6
+  recoilResetDelay: 0.25
+  recoilAttack: 0.5
+  recoilSpeed: 2.5
+  recoilDamping: 0.5
+  swayStrength: 1
+  swayHumanness: 0.6
+  adsSwayScale: 0.6
+  swayResponse: 5
+  swayDamping: 0.7
+  walkBobPosition: 0.03
+  walkBobRotation: 7
+  inertiaDegrees: 3
+  adsInertiaScale: 0.25
+  lookSway: 10
+  lookSwayFullSpeed: 450
+  adsLookSwayScale: 0.5
+  breathRotation: 0
+  breathPeriod: 5
+  adsBreathScale: 0.2
+  driftRotation: 0
+  handTremor: 3
+  fatigueSwayMultiplier: 3
+  fatigueBreathRateMultiplier: 2.5
+  fatigueCurve: 1.5
+  landingDipRotation: 2.5
+  landingDipPosition: 0.02
+  stanceDipRotation: 2
+  stanceDipPosition: 0.015
+  joltSpeed: 3.5
+  joltDamping: 0.4
+  adsJoltScale: 0.4
+  leanSpeedStand: 40
+  leanSpeedCrouch: 35
+  leanSpeedProne: 25
+  leanMotionRotation: {x: 0, y: 0.1, z: 0.1}
+  adsLeanMotionScale: 0.5
+  usePipScope: 1
+  scopeMagnification: 4
+  pipScopeFOV: 0
+  scopeImageShiftGain: 0.3
+  maskRadius: 0.5
+  scopeOverscan: 1
+  reticleTexture: {fileID: 2800000, guid: 2a6661adf33c178488b2da71ce22e3a2, type: 3}
+  reticleScale: 1
+  reticleBrightness: 1
+  reticleOffsetX: 0
+  reticleOffsetY: 0
+  scopeBrightness: 0.9
+  scopeEdgeDarkness: 1
+  scopeEdgeDarkStart: 0.5
+  eyeRelief: 0.05
+  scopeEyeReliefTolerance: 0.4
+  scopeEyeReliefMinScale: 0.1
+  scopeEyeBox: 0.01
+  scopeVignetteShiftGain: 2
+  scopeVignetteSoftness: 0.1
+  scopeVignetteStrength: 1
+  scopeRecoilEyeInfluence: 1
+  scopeTubeDepth: 0.075
+  scopeTubeColor: {r: 0.028301895, g: 0.028301895, b: 0.028301895, a: 1}
+  scopeVignetteColor: {r: 0, g: 0, b: 0, a: 1}
+  scopeParallaxGain: 0
+  scopeParallaxFreeDistance: 100
+  scopeParallaxMax: 1
+  scopeFarClip: 3.4028235e+38
+  scopeShadows: 1
+  scopeLightEffects: 1
+  scopeResolutionScale: 1
+  scopeMaxResolution: 1024
+  scopeFastAntialiasing: 0
+  scopeNoAntialiasing: 0
+  scopeLodBias: 1
+  scopeTerrainPixelErrorScale: 1.5
+  muzzleFlash: {fileID: 0}
+  fireSound: {fileID: 8300000, guid: d50666b13b84ee84ea9f74276ef7315d, type: 3}
+  fireSoundFar: {fileID: 0}
+  fireSoundVariations: []
+  fireSoundFarVariations: []
+  fireVolume: 0.298
+  reverbAmount: 1
+  crackSound: {fileID: 0}
+  mechanicalSounds: []
+  mechanicalVolume: 0.35
+  hearingLoudness: 1
+  gunshotHearingRadius: 400
+  dryFireSound: {fileID: 0}
+  magOutSound: {fileID: 0}
+  magInSound: {fileID: 0}
+  boltReleaseSound: {fileID: 0}
+  chargingHandleSound: {fileID: 0}
+  boltLockSound: {fileID: 0}
+  selectorSound: {fileID: 0}
+  drawSound: {fileID: 0}
+  holsterSound: {fileID: 0}
+  handlingVolume: 0.5
+  reloadSoundsFromAnimation: 0
+  reloadMagOutAt: 0.15
+  reloadMagInAt: 0.55
+  reloadBoltAt: 0.85
+  handlingHearingRadius: 10
+  triggerPartName: trigger
+  boltPartName: bolt
+  boltStopPartName: bolt catch
+  triggerPullTime: 0.04
+  partsClipFps: 120
+  partsClipRotation: {x: 90, y: 0, z: 0}
+  partsClipScale: 0.01
+  triggerClip: {fileID: 0}
+  triggerPullFrames: {x: 0, y: 0}
+  boltClip: {fileID: -623603649343465320, guid: 3ae9f72e0175a80409db397ad4b15b86, type: 3}
+  boltCycleFrames: {x: 0, y: 12}
+  boltLockFrames: {x: 10, y: 25}
+  boltReleaseFrames: {x: 30, y: 35}
+  boltStopClip: {fileID: -623603649343465320, guid: 3ae9f72e0175a80409db397ad4b15b86, type: 3}
+  boltStopFrames: {x: 40, y: 41}
+  chargingHandlePartName: charging handle
+  selectorPartName: selector
+  magReleasePartName: magrelease
+  magazinePartName: magazine
+  followerPartName: follower
+  chargingHandleClip: {fileID: 0}
+  chargingHandleFrames: {x: 0, y: 0}
+  selectorClip: {fileID: 0}
+  selectorSemiFrame: 0
+  selectorBurstFrame: 0
+  selectorAutoFrame: 0
+  magReleaseClip: {fileID: 0}
+  magReleaseFrames: {x: 0, y: 0}
+  magazineClip: {fileID: 0}
+  magOutFrames: {x: 0, y: 0}
+  magInFrames: {x: 0, y: 0}
+  followerClip: {fileID: 0}
+  followerFrames: {x: 0, y: 0}
+  partsAutoMotion: 0
+  triggerAxis: {x: 1, y: 0, z: 0}
+  triggerPullAngle: 12
+  boltAxis: {x: 0, y: 0, z: -1}
+  boltTravel: 0.08
+  boltBackFraction: 0.4
+  boltStopAxis: {x: 1, y: 0, z: 0}
+  boltStopAngle: 10
+  boltStopTime: 0.03
+  tracer: 1
+  tracerInterval: 1
+  tracerBurnoutDistance: 800
+  tracerBurnoutFade: 60
+  tracerColor: {r: 1, g: 0.25892857, b: 0, a: 1}
+  tracerPhysicalBrightness: 1
+  tracerLuminance: 20000
+  tracerIntensity: 1
+  tracerPersistence: 0.02
+  tracerStartDistance: 0
+  tracerHeadSize: 0.1
+  tracerHeadMinPixels: 0
+  tracerTailWidthRatio: 0.1
+  tracerLight: 1
+  tracerLightLumens: 3000
+  tracerLightRange: 12
+  tracerLightStartDistance: 0
+  adsStartSound: {fileID: 8300000, guid: 8df6550ba5307b845aeb4bbaf2356d2a, type: 3}
+  adsEndSound: {fileID: 8300000, guid: 58359c109e54c7d4999d58e10f169d42, type: 3}
+  adsVolume: 0.11
+  adsStartVariations: []
+  adsEndVariations: []
+  adsSoundSpatialBlend: 0.7
+  adsSoundPitchVariation: 0.05
+  adsSoundVolumeVariationDb: 1.5
+  adsSoundMinTravelVolume: 0.35
+  muzzleLight: 1
+  muzzleLightColor: {r: 1, g: 0.75, b: 0.4, a: 1}
+  muzzleLightIntensity: 3
+  muzzleLightLumens: 1000
+  muzzleLightShadows: 1
+  muzzleLightForwardOffset: 0
+  muzzleLightRange: 10
+  muzzleLightDuration: 0.05
+  ejectShells: 1
+  shellPrefab: {fileID: 0}
+  shellSize: {x: 0.01, y: 0.045}
+  shellEjectVelocity: {x: 2.5, y: 1.2, z: -0.3}
+  shellEjectRandomness: 0.3
+  shellSpin: 25
+  shellLifetime: 8
+  shellMaxCount: 100
+  shellDropClips: []
+  shellDropVolume: 0.4
+  adsBlur: 0
+  adsBlurMainStrength: 1
+  adsBlurMainFullDistance: 0.3
+  adsBlurMainEndDistance: 0.3
+  adsBlurScopeStrength: 1
+  adsBlurScopeFullDistance: 0.5
+  adsBlurScopeEndDistance: 1
+  adsBlurSampleCount: 8
+  adsBlurStartAim: 0.8
+  adsBlurFadeInTime: 1
+  adsBlurFadeOutTime: 0.1

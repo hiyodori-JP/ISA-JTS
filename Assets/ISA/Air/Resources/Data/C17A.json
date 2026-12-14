@@ -1,0 +1,152 @@
+{
+ "displayName": "C-17A",
+ "mass": {
+  "emptyMass": 128000.0,
+  "fuelCapacity": 50000.0,
+  "payload": 20000.0,
+  "centreOfGravity": {
+   "x": 0.0,
+   "y": 5.0,
+   "z": 0.0
+  },
+  "inertiaPitch": 35000000.0,
+  "inertiaYaw": 50000000.0,
+  "inertiaRoll": 22000000.0
+ },
+ "aero": {
+  "wingArea": 353.0,
+  "wingSpan": 51.8,
+  "liftZero": 0.2,
+  "liftSlope": 5.0,
+  "liftMax": 1.7,
+  "stallAngle": 17.0,
+  "stallWidth": 8.0,
+  "dragZero": 0.022,
+  "inducedDrag": 0.05,
+  "waveDragStart": 0.76,
+  "waveDragPeak": 1.0,
+  "waveDrag": 0.09,
+  "flapLift": 1.1,
+  "flapDrag": 0.09,
+  "dragGear": 0.018,
+  "dragAirbrake": 0.07,
+  "spoilerLiftLoss": 0.6
+ },
+ "engine": {
+  "count": 4,
+  "thrustMilitary": 180000.0,
+  "thrustAfterburner": 0.0,
+  "densityPower": 0.75,
+  "ramMilitaryA": -0.6,
+  "ramMilitaryB": 0.15,
+  "reverseThrust": 0.35,
+  "spoolUpTime": 3.5,
+  "spoolDownTime": 3.0,
+  "startTime": 25.0,
+  "fuelIdle": 0.25,
+  "fuelMilitary": 1.8
+ },
+ "control": {
+  "maxG": 2.5,
+  "minG": 0.0,
+  "maxAoa": 14.0,
+  "minAoa": -4.0,
+  "maxPitchRate": 7.0,
+  "maxPitchAccel": 14.0,
+  "pitchTime": 0.6,
+  "maxRollRate": 20.0,
+  "maxRollAccel": 20.0,
+  "rollTime": 0.7,
+  "maxYawRate": 6.0,
+  "maxYawAccel": 6.0,
+  "yawTime": 1.0,
+  "yawStability": 0.8,
+  "pitchStability": 0.6,
+  "fullControlPressure": 4500.0,
+  "stickRate": 1.5
+ },
+ "gear": {
+  "staticCompression": 0.35,
+  "travel": 0.8,
+  "maxSinkRate": 4.5,
+  "retractTime": 10.0,
+  "steerLoad": 0.2,
+  "wheels": [
+   {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 18.0
+    },
+    "steer": 60.0,
+    "brake": false
+   },
+   {
+    "position": {
+     "x": -5.1,
+     "y": 0.0,
+     "z": -2.2
+    },
+    "steer": 0.0,
+    "brake": true
+   },
+   {
+    "position": {
+     "x": 5.1,
+     "y": 0.0,
+     "z": -2.2
+    },
+    "steer": 0.0,
+    "brake": true
+   }
+  ]
+ },
+ "structure": {
+  "crashSlideSpeed": 30.0,
+  "points": [
+   {
+    "x": 0.0,
+    "y": 4.0,
+    "z": 26.0
+   },
+   {
+    "x": 0.0,
+    "y": 8.0,
+    "z": -27.0
+   },
+   {
+    "x": -25.9,
+    "y": 6.5,
+    "z": -5.0
+   },
+   {
+    "x": 25.9,
+    "y": 6.5,
+    "z": -5.0
+   },
+   {
+    "x": 0.0,
+    "y": 1.8,
+    "z": 0.0
+   },
+   {
+    "x": -10.0,
+    "y": 3.0,
+    "z": 2.0
+   },
+   {
+    "x": 10.0,
+    "y": 3.0,
+    "z": 2.0
+   },
+   {
+    "x": 0.0,
+    "y": 16.8,
+    "z": -24.0
+   }
+  ]
+ },
+ "placeholder": {
+  "length": 53.0
+ }
+}
